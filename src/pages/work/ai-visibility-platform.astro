@@ -12,8 +12,9 @@ const sections = [
   { id: 'role', label: 'My role' },
   { id: 'system', label: 'The system' },
   { id: 'approach', label: 'Approach' },
-  { id: 'integrations', label: 'Integrations' },
-  { id: 'screens', label: 'Dashboard concept' },
+  { id: 'integrations', label: 'Data sources' },
+  { id: 'built', label: 'What exists' },
+  { id: 'screens', label: 'Interface' },
   { id: 'outcome', label: 'Outcome' },
   { id: 'why-it-matters', label: 'Why it matters' },
 ];
@@ -26,15 +27,19 @@ const sections = [
   <section class="cs-section" id="overview">
     <h2>Overview</h2>
     <p>
-      This is a product and measurement concept I'm developing: a property-level dashboard that
-      answers a question conventional SEO tools don't. Not "where does this property rank?" but
-      "when someone asks an AI assistant about apartments in this market, is this property
-      represented — and is what it says accurate?"
+      A platform I designed and built to answer a question conventional SEO tools don't. Not "where
+      does this property rank?" but "when someone asks an AI assistant about apartments in this
+      market, is this property named — and is what it says accurate?"
     </p>
     <p>
-      The work here is system design: defining what AI visibility consists of, which signals can
-      actually be measured, where the data comes from, and how it rolls up into something a property
-      marketer or regional manager can act on.
+      It asks a library of renter questions on a schedule, stores every answer with its citations,
+      scores each answer against every property in that market, and rolls the results into headline
+      numbers that open onto the evidence underneath them. I did the product thinking, the
+      measurement design and the implementation — backend, frontend and data model.
+    </p>
+    <p>
+      It runs and is deployed. It is not publicly launched, and it has no customers; the landing page
+      and domain are still open decisions. What follows describes what is actually built.
     </p>
   </section>
 
@@ -60,15 +65,16 @@ const sections = [
     <h2>My role</h2>
     <ul>
       <li><strong>Product strategy</strong> — defining the problem, the user, and what a useful answer looks like</li>
-      <li><strong>Measurement framework</strong> — turning "AI visibility" into specific, observable signals</li>
-      <li><strong>System and data model design</strong> — entities, sources, questions, citations, competitors</li>
+      <li><strong>Measurement framework</strong> — turning "AI visibility" into specific, observable signals with stated formulas</li>
+      <li><strong>Data model</strong> — properties, sources, questions, answers, citations, facts, competitors, and provenance on every row</li>
+      <li><strong>Backend implementation</strong> — Python and FastAPI, SQLite with Alembic migrations, a retrieval layer on ChromaDB, and a test suite of 1,049 tests</li>
+      <li><strong>Frontend implementation</strong> — a Next.js application organized around the six questions a property team asks in order</li>
       <li><strong>Integration architecture</strong> — which platforms supply which inputs, and what each one can and can't tell you</li>
-      <li><strong>Research workflows</strong> — AI-assisted competitor and digital-footprint analysis</li>
-      <li><strong>Dashboard design direction</strong> — what a property-level and portfolio-level view needs to show</li>
     </ul>
     <p class="text-muted" style="font-size:var(--step--1);">
-      This case study describes a concept I'm developing independently. It contains no client data,
-      proprietary information or confidential material.
+      Built independently, outside and unrelated to my employment. It contains no client data,
+      proprietary information or confidential material. Screenshots use a fictional sample portfolio
+      built for exactly this purpose.
     </p>
   </section>
 
@@ -147,10 +153,10 @@ const sections = [
   </section>
 
   <section class="cs-section" id="integrations">
-    <h2>Integrations</h2>
+    <h2>Data sources</h2>
     <p>
-      Each integration below is part of the concept's architecture, chosen for a specific job. The
-      point of combining them is that none of them answers the visibility question alone.
+      Each source below does a specific job. The point of combining them is that none answers the
+      visibility question alone.
     </p>
     <ul>
       <li><strong>Google Analytics 4</strong> — behavior and engagement context for traffic that does arrive, and a baseline for organic performance</li>
@@ -159,15 +165,66 @@ const sections = [
       <li><strong>AI-generated research</strong> — structured prompting against answer engines to observe what gets said and cited for a market's question set</li>
       <li><strong>Competitor data</strong> — the same question set run against the competitive set, to show relative presence</li>
       <li><strong>Public digital footprint sources</strong> — listing platforms, directories, reviews and third-party references where entity facts live</li>
-      <li><strong>Yext (concept)</strong> — listings and entity data management, as a correction layer once inconsistencies are identified</li>
-      <li><strong>Microsoft Clarity (concept)</strong> — on-site behavior detail, useful for diagnosing whether answerable content is actually being read</li>
+      <li><strong>Operator-recorded facts</strong> — typed values a person enters and confirms (fees, pet rent, parking, per-bedroom rent, and for regulated properties income limits, programs and voucher acceptance), each with provenance and a review-by date</li>
     </ul>
   </section>
 
+  <section class="cs-section" id="built">
+    <h2>What exists</h2>
+    <p>
+      The design decisions I would defend in an interview are mostly about restraint — what the
+      system refuses to claim. AI visibility is a field with a lot of confident numbers behind very
+      little method, and a figure a marketer has to defend to a regional manager cannot come out of a
+      model's judgment.
+    </p>
+
+    <h3>Every figure is labelled by how it was obtained</h3>
+    <p>
+      Four labels, applied in the response layer rather than the copy: <strong>observed</strong>
+      (reported by the provider), <strong>measured</strong> (counted directly), <strong>modeled</strong>
+      (produced by a stated rule), and <strong>unavailable</strong> (not knowable, so not shown).
+      Rates are withheld below a minimum sample size rather than displayed as a percentage of four
+      events.
+    </p>
+
+    <h3>Causal claims are gated in code</h3>
+    <p>
+      The assistant built into the platform cannot assert a relationship between AI referral traffic
+      and leases unless the sample clears a threshold written into the code — a minimum number of
+      sessions and leases, a minimum correlation, and more than one confirmed period. Below that it
+      returns a fixed response and the model is never called at all. The gate is not a prompt
+      instruction, because prompt instructions are negotiable.
+    </p>
+
+    <h3>Retests can report failure</h3>
+    <p>
+      When a fix is made, the platform re-measures the specific evidence the recommendation came from
+      and reports one of: resolved, improved, no change, still there, declined, or inconclusive. It
+      refuses to read a check taken before the change went live. Nothing is marked resolved without
+      the evidence actually moving.
+    </p>
+
+    <h3>Facts expire</h3>
+    <p>
+      Every property fact carries who confirmed it and a review-by date. A fact past that date is
+      withheld from error reporting and from generated corrections until someone reconfirms it —
+      because a fact nobody has verified should produce silence, not a confident wrong answer. This
+      matters most for affordable and regulated housing, where an AI assistant stating the wrong
+      income limit or voucher policy is a compliance exposure, not a marketing problem.
+    </p>
+
+    <h3>Intelligence modules are deterministic</h3>
+    <p>
+      The only non-deterministic steps in the system are the embeddings, the assistant's generation
+      step, and asking an AI platform a question. Everything downstream of those is rule-based
+      parsing, so any number on screen can be traced to the rule that produced it.
+    </p>
+  </section>
+
   <section class="cs-section" id="screens">
-    <h2>Dashboard concept</h2>
+    <h2>Interface</h2>
     <p class="text-muted" style="font-size:var(--step--1);">
-      Interface screenshots to be added. Each frame names the file path to drop the image at.
+      Screens from the running application, using a fictional sample portfolio.
     </p>
 
     <ImagePlaceholder
@@ -210,19 +267,17 @@ const sections = [
   <section class="cs-section" id="outcome">
     <h2>Outcome</h2>
     <p>
-      Current status: concept and system design. What exists today is the measurement framework, the
-      data model, the integration architecture and the dashboard structure.
+      Current status: built and deployed, running against a fictional sample portfolio. Not publicly
+      launched, and no paying customers — the remaining work is a public landing page, a domain, and
+      the decision about who to sell it to.
     </p>
     <ul>
-      <li>A definition of AI visibility that decomposes into measurable signals rather than a single opaque score</li>
-      <li>A data model connecting properties, sources, questions, citations and competitors</li>
-      <li>An integration architecture spanning GA4, Search Console, Google Business Profile, AI research and public footprint sources</li>
-      <li>A diagnostic output designed for property marketers, not analysts</li>
+      <li>A definition of AI visibility that decomposes into four stated formulas rather than one opaque score</li>
+      <li>A data model connecting properties, sources, questions, answers, citations, operator-confirmed facts and competitors, with provenance on every row</li>
+      <li>Working ingestion from GA4 and Search Console, plus CSV import for Business Profile, CRM leads and reviews</li>
+      <li>Eight generated reports, a compliance audit export, and a monthly briefing with a revocable share link</li>
+      <li>1,049 automated backend tests</li>
     </ul>
-    <p>
-      Build and validation status: <span class="todo">[ADD VERIFIED RESULT]</span> — prototype
-      progress, pilot properties or validation findings to be added as they're confirmed.
-    </p>
 
     <AnswerBlock question="Why measure AI visibility separately from rankings?" level={3} boxed={true}>
       <p>
