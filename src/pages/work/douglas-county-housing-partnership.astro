@@ -1,6 +1,5 @@
 ---
 import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
-import ImagePlaceholder from '../../components/ImagePlaceholder.astro';
 import { getProject } from '../../data/projects';
 import { url } from '../../lib/paths';
 
@@ -156,20 +155,6 @@ const sections = [
         full-width targets and the navigation collapses behind a labelled button.
       </figcaption>
     </figure>
-
-    <ImagePlaceholder
-      label="Program page"
-      description="A representative program or services page, showing the page-level content structure."
-      path="/images/projects/dchp/program-page.png"
-      caption="Program template: one subject per page, with a clear next action."
-    />
-
-    <ImagePlaceholder
-      label="Resources section"
-      description="The resources index, showing how material is grouped for scanning."
-      path="/images/projects/dchp/resources.png"
-      caption="Resources, grouped so the structure survives additions."
-    />
   </section>
 
   <section class="cs-section" id="outcome">
@@ -185,11 +170,6 @@ const sections = [
       <li>A responsive experience QA'd across devices</li>
       <li>A content model the organization can extend without a redesign</li>
     </ul>
-    <p>
-      Quantitative performance data for this engagement:
-      <span class="todo">[ADD VERIFIED RESULT]</span> — organic search, engagement or inquiry metrics
-      to be added once confirmed from the organization's analytics.
-    </p>
   </section>
 
   <section class="cs-section" id="why-it-matters">
