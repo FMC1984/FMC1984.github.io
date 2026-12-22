@@ -1,6 +1,6 @@
 ---
 import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
-import ImagePlaceholder from '../../components/ImagePlaceholder.astro';
+import { url } from '../../lib/paths';
 import AnswerBlock from '../../components/AnswerBlock.astro';
 import { getProject } from '../../data/projects';
 
@@ -224,44 +224,67 @@ const sections = [
   <section class="cs-section" id="screens">
     <h2>Interface</h2>
     <p class="text-muted" style="font-size:var(--step--1);">
-      Screens from the running application, using a fictional sample portfolio.
+      Screens from the running application. The communities are fictional and the AI answers are
+      scripted sample data, so none of these figures is a real measurement. Select a screen to see it
+      full size.
     </p>
 
-    <ImagePlaceholder
-      label="Property dashboard"
-      description="Property-level AI visibility overview: presence, accuracy flags and question coverage."
-      path="/images/projects/ai-visibility/property-dashboard.png"
-      caption="Property view: one screen answering 'how are we represented right now?'"
-      ratio="tall"
-    />
+    <figure class="ph">
+      <a href={url('/images/projects/ai-visibility/overview.webp')}>
+        <img
+          src={url('/images/projects/ai-visibility/overview.webp')}
+          width="1000"
+          height="822"
+          alt="AI Visibility overview for a fictional property: which communities AI answers name in its market, and visibility, citation rate, share of voice, recommendation rate and sentiment, each labelled measured or modeled."
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <figcaption>Property overview. Every figure carries its label and its sample size.</figcaption>
+    </figure>
 
-    <ImagePlaceholder
-      label="Entity consistency audit"
-      description="Side-by-side comparison of property facts across the website, listings and Google Business Profile, with conflicts flagged."
-      path="/images/projects/ai-visibility/entity-consistency.png"
-      caption="Entity audit: conflicts are the highest-leverage thing to fix first."
-    />
+    <figure class="ph">
+      <a href={url('/images/projects/ai-visibility/sources.webp')}>
+        <img
+          src={url('/images/projects/ai-visibility/sources.webp')}
+          width="1000"
+          height="841"
+          alt="Source table listing the sites AI answers cited for a fictional property, with each source's influence, whether it names the property, and a recommended action."
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <figcaption>Where the answers come from, and which sources are worth acting on first.</figcaption>
+    </figure>
 
-    <ImagePlaceholder
-      label="Question coverage"
-      description="Renter question clusters mapped against existing content, showing gaps."
-      path="/images/projects/ai-visibility/question-coverage.png"
-      caption="Coverage map: which real questions have answerable content."
-    />
+    <figure class="ph">
+      <a href={url('/images/projects/ai-visibility/competitors.webp')}>
+        <img
+          src={url('/images/projects/ai-visibility/competitors.webp')}
+          width="1000"
+          height="854"
+          alt="Competitor view for a fictional property: share of voice, competitor win rate, citation share, and visibility by topic against the best tracked competitor."
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <figcaption>Competitive view, by topic. Only competitors a person has confirmed are counted.</figcaption>
+    </figure>
 
-    <ImagePlaceholder
-      label="Competitor visibility"
-      description="Share-of-answer view showing which competitors are named for which question clusters."
-      path="/images/projects/ai-visibility/competitor-visibility.png"
-      caption="Competitive view: who gets named instead, and where."
-    />
+    <figure class="ph">
+      <a href={url('/images/projects/ai-visibility/portfolio.webp')}>
+        <img
+          src={url('/images/projects/ai-visibility/portfolio.webp')}
+          width="1000"
+          height="842"
+          alt="Portfolio rollup across eight fictional properties showing average AI visibility, citation rate, share of voice and recommendation rate, then each property's figures."
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <figcaption>Portfolio rollup, for someone responsible for many properties at once.</figcaption>
+    </figure>
 
-    <ImagePlaceholder
-      label="Portfolio rollup"
-      description="Multi-property view ranking properties by visibility and outstanding issues."
-      path="/images/projects/ai-visibility/portfolio-rollup.png"
-      caption="Portfolio rollup, for roles responsible for many properties at once."
-    />
   </section>
 
   <section class="cs-section" id="outcome">
