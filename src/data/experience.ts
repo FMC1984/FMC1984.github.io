@@ -65,18 +65,20 @@ export const roles: Role[] = [
   },
   {
     org: 'Independent',
-    title: 'AI Visibility Platform — Product Concept',
-    period: 'In development',
+    title: 'CiteRoll — AI Visibility Platform',
+    period: 'Built and deployed — pre-launch',
     context:
-      'Designing a search-intelligence product that measures brand and property visibility inside AI-driven answer systems.',
+      'Designed and built a search-intelligence platform that measures how accurately and how often a property is represented inside AI-driven answer systems. Product thinking, measurement design and implementation — backend, frontend and data model.',
     ownership: [
-      'Product strategy and system design',
-      'Measurement framework for AI visibility, entity consistency and citation presence',
-      'Integration model spanning GA4, Search Console, Google Business Profile and public digital footprint sources',
-      'AI-assisted research pipelines for competitor and question-coverage analysis',
+      'Product strategy, measurement framework and system design',
+      'Backend implementation: Python and FastAPI, SQLite with Alembic migrations, retrieval on ChromaDB, 1,049 automated tests',
+      'Frontend implementation: a Next.js application organized around the questions a property team asks in order',
+      'Data model with provenance on every ingested row — source, import method, covered date range and who confirmed each fact',
+      'Integration model spanning GA4, Search Console, Google Business Profile and operator-recorded facts',
     ],
     selected: [
-      'Defined the shift from "how do we rank?" to "how accurately and how often are we represented?" as a measurable set of signals',
+      'Defined the shift from "how do we rank?" to "how accurately and how often are we represented?" as four measurable signals with stated formulas, rather than one opaque score',
+      'Built the measurement discipline into the code: every figure labelled by how it was obtained, causal claims gated by sample thresholds, and retests that can report no change',
     ],
   },
 ];

@@ -77,10 +77,10 @@ export const projects: Project[] = [
   {
     slug: 'ai-visibility-platform',
     discipline: 'search',
-    seoTitle: 'Building an AI Visibility Platform',
-    metaDescription: 'A platform I designed and built to measure AI search visibility in multifamily: citation presence, fact accuracy and answer monitoring.',
-    title: 'AI Visibility Platform',
-    headline: 'Building an AI Visibility Platform for Multifamily Search',
+    seoTitle: 'CiteRoll — AI Visibility Platform',
+    metaDescription: 'CiteRoll: a platform I designed and built to measure AI search visibility in multifamily — citation presence, fact accuracy, answer monitoring.',
+    title: 'CiteRoll',
+    headline: 'CiteRoll: An AI Visibility Platform for Multifamily Search',
     org: 'Independent product build',
     period: 'Built and deployed — not publicly launched',
     summary:
