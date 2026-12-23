@@ -7,7 +7,7 @@ import Hero from '../components/Hero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import CTA from '../components/CTA.astro';
 import { site, education, specialties } from '../data/site';
-import { roles } from '../data/experience';
+import { roles, earlierRoles } from '../data/experience';
 import { url, absolute } from '../lib/paths';
 import { breadcrumbSchema } from '../lib/schema';
 
@@ -72,7 +72,7 @@ const schemas = [
         <div>
           <SectionHeading eyebrow="Summary" title="Profile" level={2} id="profile" />
           <p class="lead measure" style="margin-bottom:var(--sp-5);">
-            Search strategist specializing in SEO, generative engine optimization and answer engine
+            Search strategist with 10+ years in search, specializing in SEO, generative engine optimization and answer engine
             optimization, with hands-on technical implementation and analytics experience. Recent
             work centers on multifamily property marketing at portfolio scale and on measuring brand
             visibility inside AI-driven search.
@@ -96,11 +96,19 @@ const schemas = [
             ))}
           </ol>
 
+          <SectionHeading eyebrow="Earlier" title="Earlier experience" level={2} id="earlier" />
+          <ul style="margin-bottom:var(--sp-5);">
+            {earlierRoles.map((r) => (
+              <li><strong>{r.title}</strong>, {r.org} ({r.period})</li>
+            ))}
+          </ul>
+
           <SectionHeading eyebrow="Education" title="Education" level={2} id="education" />
           <p>
             <strong>{education.degree}</strong>, {education.concentration}<br />
             {education.school} — {education.status}<br />
-            <span class="text-muted">Focus: {education.focus.join(', ')}</span>
+            <span class="text-muted">Focus: {education.focus.join(', ')}</span><br />
+            {education.prior}
           </p>
         </div>
 

@@ -34,13 +34,15 @@ export const roles: Role[] = [
       'Local search and Google Business Profile optimization',
       'Standardized workflows, reporting processes, training materials and content optimization systems used across accounts',
       'Property onboarding, technical implementation and cross-device QA',
+      'Team leadership: lead the 6-person training committee and train new Marketing Specialists',
     ],
     selected: [
       'Managed a portfolio of approximately 46 properties at one point, each with its own site, market and competitive set',
       'Worked through onboarding and optimization at a cadence of roughly 20 properties per month, which required a documented, repeatable method rather than one-off work',
       'Built content and metadata patterns that hold up across many properties while staying specific to each market',
       'Built executive-ready Looker Studio dashboards on GA4 and Search Console data, so clients could see organic growth, engagement and optimization opportunities without needing an analyst to interpret them',
-      'Created the standardized workflows, frameworks and training materials the team uses to deliver consistently across accounts',
+      'Wrote the SEO training curriculum for Marketing Specialists: introduction to SEO, technical SEO, local SEO, GEO and a five-step GA4 framework',
+      'Created the standardized workflows and frameworks the team uses to deliver consistently across accounts',
       'Translated search performance data into prioritized recommendations for stakeholders who do not work in search',
     ],
   },
@@ -80,6 +82,64 @@ export const roles: Role[] = [
       'Defined the shift from "how do we rank?" to "how accurately and how often are we represented?" as four measurable signals with stated formulas, rather than one opaque score',
       'Built the measurement discipline into the code: every figure labelled by how it was obtained, causal claims gated by sample thresholds, and retests that can report no change',
     ],
+  },
+];
+
+export interface EarlierRole {
+  org: string;
+  title: string;
+  period: string;
+  summary: string;
+}
+
+/** Previous positions, newest first. Kept to one line or two each. */
+export const earlierRoles: EarlierRole[] = [
+  {
+    org: 'Pleasant Valley Recreation and Park District',
+    title: 'Marketing Specialist',
+    period: 'May 2022 – October 2022',
+    summary:
+      'Redesigned the district website so programs and registration were easier to find, and used Google Analytics to target program and event marketing.',
+  },
+  {
+    org: 'Sachs Marketing Group',
+    title: 'Account Executive, SEO Strategist',
+    period: 'November 2021 – May 2022',
+    summary:
+      'Keyword research and on-page SEO for 10+ client accounts in medical, cosmetic and consumer industries, with ranking and competitor reporting.',
+  },
+  {
+    org: 'DEX',
+    title: 'Marketing Lead, Digital Growth',
+    period: 'November 2020 – November 2021',
+    summary:
+      'Led a 3-person marketing team and owned search for the company website: technical SEO, content and Google Analytics reporting.',
+  },
+  {
+    org: 'Hakuna Supply',
+    title: 'Marketing Manager',
+    period: 'May 2019 – October 2020',
+    summary:
+      'Led a 4-person marketing team across web, social and email, and managed the website\'s search performance.',
+  },
+  {
+    org: 'Scratch and Peck Feeds',
+    title: 'Marketing Coordinator',
+    period: '2018 – 2019',
+    summary: 'Marketing coordination.',
+  },
+  {
+    org: 'Independent',
+    title: 'SEO and AEO Consultant',
+    period: '2013 – present',
+    summary:
+      'Ongoing independent search work, including SEO for my own portrait studio since 2013: audits, schema markup and redirects.',
+  },
+  {
+    org: 'U.S. Navy',
+    title: 'Aviation Warfare Systems Operator and RADAR Operator',
+    period: '2003 – 2014',
+    summary: 'Served in supervisory and instructor roles in aviation operations.',
   },
 ];
 

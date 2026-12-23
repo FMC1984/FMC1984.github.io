@@ -5,7 +5,7 @@
  * entity description stays consistent: one Person, one WebSite, and
  * page-specific BreadcrumbList / CreativeWork nodes that reference them by @id.
  */
-import { site, specialties, education } from '../data/site';
+import { site, specialties } from '../data/site';
 import type { Project } from '../data/projects';
 
 /** Stable @id values let AI systems and search engines connect the nodes. */
@@ -33,10 +33,10 @@ export function personSchema(origin: string) {
       name: 'REACH by RentCafe / Yardi',
       url: 'https://www.rentcafe.com/digital-marketing/',
     },
+    // alumniOf means a completed degree; the CSUF master's is still in progress.
     alumniOf: {
       '@type': 'CollegeOrUniversity',
-      name: education.school,
-      url: education.schoolUrl,
+      name: 'Columbia College (Missouri)',
     },
     hasOccupation: {
       '@type': 'Occupation',

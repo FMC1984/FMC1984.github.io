@@ -28,13 +28,13 @@ const answers = [
 <BaseLayout
   title="Tina Williamson — Senior SEO, GEO & AEO Strategist"
   exactTitle={true}
-  description="Senior SEO, GEO and AEO strategist. Ten years in digital marketing, five leading search across a portfolio of 40+ client websites — plus the implementation."
+  description="Senior SEO, GEO and AEO strategist. 10+ years in search, leading organic strategy across a portfolio of 40+ client websites — plus the implementation."
   path="/"
   schemas={[faqSchema(answers)]}
 >
   <Hero
     eyebrow="SEO · GEO · AEO · AI Search"
-    lead="Ten years in digital marketing, the last five focused on search. I lead organic strategy across a portfolio of 40+ client websites, act as the strategic partner on those accounts, and build the workflows and reporting frameworks the team delivers against — then implement the technical work myself."
+    lead="10+ years in search. I lead organic strategy across a portfolio of 40+ client websites, act as the strategic partner on those accounts, and build the workflows and reporting frameworks the team delivers against — then implement the technical work myself."
     meta={"Marketing Specialist, SEO & Digital Strategy at REACH by RentCafé / Yardi · M.S. Information Technology, Data Science Concentration — California State University, Fullerton (in progress)"}
   >
     <Fragment slot="title">
@@ -223,8 +223,12 @@ const answers = [
           <dd>Strategic partner on client accounts — performance reporting, consultation and training for stakeholders who don't work in search.</dd>
         </div>
         <div>
+          <dt>Leadership</dt>
+          <dd>Lead a 6-person training committee and train new Marketing Specialists. Previously led marketing teams of three and four. U.S. Navy, 2003–2014.</dd>
+        </div>
+        <div>
           <dt>Process</dt>
-          <dd>Built the standardized onboarding, optimization and reporting workflows the team delivers against, plus the training material behind them.</dd>
+          <dd>Wrote the team's SEO training curriculum and built the standardized onboarding, optimization and reporting workflows it delivers against.</dd>
         </div>
         <div>
           <dt>Specialties</dt>
@@ -245,7 +249,7 @@ const answers = [
           <p class="lead" style="margin-bottom:var(--sp-2);">
             {education.concentration} — <a href={education.schoolUrl} rel="noopener">{education.school}</a>
           </p>
-          <p class="text-muted" style="font-size:var(--step--1);">{education.status}</p>
+          <p class="text-muted" style="font-size:var(--step--1);">{education.status} · {education.prior}</p>
           <p>
             The graduate work is deliberate. Search strategy has become a data discipline: the useful
             answers increasingly come from querying data directly, understanding how systems store and

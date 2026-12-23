@@ -7,9 +7,9 @@ export const site = {
   name: 'Tina Williamson',
   role: 'Senior SEO, GEO & AEO Strategist',
   shortBio:
-    'Tina Williamson is a senior SEO, GEO and AEO strategist with ten years in digital marketing and five leading search, across a portfolio of 40+ client websites.',
+    'Tina Williamson is a senior SEO, GEO and AEO strategist with 10+ years in search, leading organic strategy across a portfolio of 40+ client websites.',
   longBio:
-    'Tina Williamson is a senior search strategist: ten years in digital marketing, the last five concentrated in SEO, generative engine optimization (GEO), answer engine optimization (AEO), analytics and technical implementation. She leads organic search strategy across a portfolio of 40+ client websites, acts as the strategic partner to those clients, builds the workflows and reporting frameworks her team delivers against, and implements the technical work herself.',
+    'Tina Williamson is a senior search strategist with 10+ years in search, working across SEO, generative engine optimization (GEO), answer engine optimization (AEO), analytics and technical implementation. She leads organic search strategy across a portfolio of 40+ client websites, acts as the strategic partner to those clients, builds the workflows and reporting frameworks her team delivers against, and implements the technical work herself.',
   location: 'Camarillo, California — working remotely',
 
   /* --- contact ------------------------------------------------------------ */
@@ -103,4 +103,5 @@ export const education = {
   schoolUrl: 'https://www.fullerton.edu/',
   status: 'In progress',
   focus: ['Data science', 'SQL and databases', 'Information systems', 'Analytics', 'Technology strategy'],
+  prior: 'B.A. Marketing, Columbia College (Missouri), 2019',
 } as const;
