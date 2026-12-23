@@ -122,7 +122,7 @@ const related = relatedProjects(project.slug);
         linkHref={url('/work/')}
         linkLabel="All work"
       />
-      {related.map((p, i) => <ProjectCard project={p} index={i + 1} />)}
+      {related.map((p) => <ProjectCard project={p} />)}
     </div>
   </section>
 

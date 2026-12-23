@@ -10,13 +10,12 @@ interface Props {
   linkHref?: string;
   linkLabel?: string;
 }
-const { eyebrow, title, intro, level = 2, id, linkHref, linkLabel } = Astro.props;
+const { title, intro, level = 2, id, linkHref, linkLabel } = Astro.props;
 const Tag = `h${level}` as 'h2' | 'h3';
 ---
 
 <div class={linkHref ? 'sh sh--split' : 'sh'}>
   <div>
-    {eyebrow && <p class="eyebrow eyebrow--muted">{eyebrow}</p>}
     <Tag class="sh__title" id={id}>{title}</Tag>
     {intro && <p class="sh__intro">{intro}</p>}
   </div>

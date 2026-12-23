@@ -18,7 +18,16 @@
  */
 export type Discipline = 'search' | 'data';
 
+export interface Cover {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
 export interface Project {
+  /** Real screenshot shown on cards, when one exists. */
+  cover?: Cover;
   slug: string;
   discipline: Discipline;
   /** Short label used on cards and in nav contexts. */
@@ -72,6 +81,12 @@ export const projects: Project[] = [
     tools: ['HTML / CSS', 'SEO tooling', 'Google Search Console', 'AI-assisted development', 'Manual QA'],
     featured: true,
     imageDir: '/images/projects/dchp',
+    cover: {
+      src: '/images/projects/dchp/homepage-desktop.webp',
+      width: 800,
+      height: 556,
+      alt: 'Douglas County Housing Partnership homepage with its two main actions, Find Housing and Contact DCHP.',
+    },
     published: '2026-10-04',
   },
   {
@@ -99,6 +114,12 @@ export const projects: Project[] = [
     ],
     featured: true,
     imageDir: '/images/projects/ai-visibility',
+    cover: {
+      src: '/images/projects/ai-visibility/portfolio.webp',
+      width: 1000,
+      height: 842,
+      alt: 'CiteRoll portfolio view comparing AI visibility across eight fictional sample properties.',
+    },
     published: '2026-10-04',
   },
   {

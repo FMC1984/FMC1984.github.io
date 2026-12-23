@@ -23,11 +23,11 @@ export const roles: Role[] = [
     title: 'Marketing Specialist, SEO & Digital Strategy',
     period: 'October 2022 – present',
     context:
-      'Digital strategy across a portfolio of 40+ client websites, working as a strategic client partner rather than an execution resource — and as the person on the team who handles the technical implementation.',
+      'Multi-location digital strategy across a portfolio of 40+ client websites, working as a strategic client partner rather than an execution resource — and as the person on the team who handles the technical implementation.',
     ownership: [
       'Digital strategy across a 40+ client website portfolio, aligning SEO, content, analytics, digital experience and paid-media insight with each client\'s business objectives',
       'Client partnership: translating performance data, competitive intelligence and shifting search behaviour into recommendations clients can act on',
-      'SEO, GEO and AI-search strategy — technical optimization, structured data, information architecture, E-E-A-T, and visibility across Google and generative AI platforms',
+      'SEO, GEO and AI-search strategy — crawlability and indexing, Core Web Vitals, structured data, site architecture, internal linking, E-E-A-T, and visibility across Google, AI Overviews, ChatGPT, Perplexity, Gemini and Claude',
       'Executive reporting: Looker Studio dashboards built on GA4 and Google Search Console data',
       'Integrated analysis of paid-search and campaign performance alongside organic and on-site behaviour',
       'Client consultation and training on Google Analytics, SEO strategy and marketing technology',
@@ -37,6 +37,10 @@ export const roles: Role[] = [
       'Team leadership: lead the 6-person training committee and train new Marketing Specialists',
     ],
     selected: [
+      'Caught a dashboard panel that overstated organic cost per lead by more than 5x, by reconciling GA4, Search Console and CRM lead-source data',
+      'Helped build a 37-criterion scoring rubric for an internal AI visibility audit covering reviews, social sentiment, listing consistency, site quality and content',
+      'Track AI citations and share of voice with set prompt lists across ChatGPT, Perplexity, Gemini, Claude and Google AI Overviews',
+      'Turned recurring content and QA problems into custom Claude Skills with keyword limits, cannibalization checks and primary-source fact verification',
       'Managed a portfolio of approximately 46 properties at one point, each with its own site, market and competitive set',
       'Worked through onboarding and optimization at a cadence of roughly 20 properties per month, which required a documented, repeatable method rather than one-off work',
       'Built content and metadata patterns that hold up across many properties while staying specific to each market',

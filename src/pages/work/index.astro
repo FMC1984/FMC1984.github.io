@@ -50,8 +50,8 @@ const schemas = [
         intro={disciplineLabels.search.intro}
         id="search-work"
       />
-      {searchProjects.map((project, i) => (
-        <ProjectCard project={project} index={i + 1} level={3} />
+      {searchProjects.map((project) => (
+        <ProjectCard project={project} level={3} />
       ))}
     </div>
   </section>
@@ -65,8 +65,8 @@ const schemas = [
           intro={disciplineLabels.data.intro}
           id="data-work"
         />
-        {dataProjects.map((project, i) => (
-          <ProjectCard project={project} index={i + 1} level={3} />
+        {dataProjects.map((project) => (
+          <ProjectCard project={project} level={3} />
         ))}
       </div>
     </section>
