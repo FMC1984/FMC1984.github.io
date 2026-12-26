@@ -1,0 +1,28 @@
+---
+import Art from './Art.astro';
+import type { ArtName } from '../data/art';
+import { url } from '../lib/paths';
+
+/** Problem first, then the project that answers it. */
+interface Props {
+  art: ArtName;
+  problem: string;
+  name: string;
+  text: string;
+  status: string;
+  stack?: string;
+  href?: string;
+  /** Space-separated filter keys, homepage only. */
+  keys?: string;
+  level?: 3 | 4;
+}
+const { art, problem, name, text, status, stack, href, keys, level = 3 } = Astro.props;
+const Tag = `h${level}` as 'h3' | 'h4';
+---
+
+<li class="tile" data-k={keys}>
+  <Art name={art} />
+  <Tag class="tile__t">{href ? <a href={url(href)}>{problem}</a> : problem}</Tag>
+  <p><b>{name}.</b>{' '}{text}</p>
+  <span class="st">{status}{stack && <><br />{stack}</>}</span>
+</li>

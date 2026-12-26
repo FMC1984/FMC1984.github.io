@@ -1,20 +1,14 @@
 ---
 import { appGroups } from '../data/apps';
-import { url } from '../lib/paths';
+import Tile from './Tile.astro';
 ---
 
 {appGroups.map((group) => (
   <div class="apps">
-    <h3 class="apps__group">{group.title}</h3>
-    <ul class="apps__list">
-      {group.apps.map((app) => (
-        <li class="apps__item">
-          <h4 class="apps__name">
-            {app.href ? <a href={url(app.href)}>{app.name}</a> : app.name}
-          </h4>
-          <p class="apps__summary">{app.summary}</p>
-          <p class="apps__meta">{app.status}<br />{app.stack}</p>
-        </li>
+    <h3>{group.title}</h3>
+    <ul class="tiles">
+      {group.apps.map((a) => (
+        <Tile art={a.art} problem={a.problem} name={a.name} text={a.summary} status={a.status} stack={a.stack} href={a.href} level={4} />
       ))}
     </ul>
   </div>

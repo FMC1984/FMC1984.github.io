@@ -1,0 +1,8 @@
+---
+import { art, type ArtName } from '../data/art';
+/** One square drawing. Decorative: the text beside it says what it is. */
+interface Props { name: ArtName }
+const { name } = Astro.props;
+---
+
+<div class="pic" set:html={art[name]} />

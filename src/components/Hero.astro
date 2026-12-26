@@ -1,42 +1,39 @@
 ---
-import FlowLines from './FlowLines.astro';
+import { pageArt, shapes, type PageArtName } from '../data/art';
+import { url } from '../lib/paths';
 /**
- * Page hero. Pass the headline through the `title` slot so individual words can
- * be emphasised; use the `aside` slot for an optional figure column.
+ * Header for every page except the homepage. Pass the headline through the
+ * `title` slot; wrap the words to highlight in <span class="mk">.
  */
 interface Props {
-  eyebrow?: string;
   lead?: string;
-  /** Small line of supporting detail under the lead. */
-  meta?: string;
-  /** Use a narrower, text-only hero (interior pages). */
-  compact?: boolean;
+  /** Drawing on the yellow shape, or 'photo' for the headshot. */
+  art: PageArtName | 'photo';
 }
-const { lead, meta, compact = false } = Astro.props;
-const hasAside = Astro.slots.has('aside') && !compact;
+const { lead, art } = Astro.props;
 ---
 
-<section class="hero">
-  <div class="container">
-    <div class={hasAside ? 'hero__grid' : ''}>
-      <div>
-        <h1 class="hero__title" style={compact ? 'font-size:var(--step-4)' : undefined}>
-          <slot name="title" />
-        </h1>
-        {lead && <p class="hero__lead">{lead}</p>}
-        <slot name="actions" />
-        {meta && <p class="hero__meta">{meta}</p>}
-      </div>
-
-      {hasAside && (
-        <div>
-          <slot name="aside" />
-        </div>
+<section class="phero">
+  <div class="w">
+    <div>
+      <h1><slot name="title" /></h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot name="actions" />
+    </div>
+    <div class="pgart">
+      <div class="d" aria-hidden="true" set:html={shapes.dotsGrey} />
+      {art === 'photo' ? (
+        <svg viewBox="0 0 710 625" role="img" aria-label="Tina Williamson">
+          <defs><clipPath id="h"><path d={shapes.hero} /></clipPath></defs>
+          <path d={shapes.hero} fill="#ffc02e" />
+          <g clip-path="url(#h)"><image href={url('/images/tina-williamson.webp')} x="150" y="22" width="552" height="713" /></g>
+        </svg>
+      ) : (
+        <svg viewBox="0 0 630 520" aria-hidden="true">
+          <path d={shapes.about} fill="#ffc02e" />
+          <g transform="translate(165 100) scale(1.6)" set:html={pageArt[art]} />
+        </svg>
       )}
     </div>
-  </div>
-
-  <div class={compact ? 'flowband flowband--slim' : 'flowband'}>
-    <FlowLines />
   </div>
 </section>

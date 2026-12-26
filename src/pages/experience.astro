@@ -30,14 +30,13 @@ const schemas = [
   </div>
 
   <Hero
-    eyebrow="Experience"
-    compact={true}
+    art="experience"
     lead="Roles, what I owned in each, and selected work. For depth on method and implementation, the case studies go further than this page does."
   >
-    <Fragment slot="title">Professional experience</Fragment>
+    <Fragment slot="title">Where I’ve been <span class="mk">solving problems</span></Fragment>
   </Hero>
 
-  <section class="section section--tight section--ruled">
+  <section class="section section--tight">
     <div class="container">
       <h2 class="sr-only">Roles</h2>
       <ol class="tl">
@@ -80,16 +79,16 @@ const schemas = [
     </div>
   </section>
 
-  <section class="section section--tight section--ruled" aria-labelledby="earlier">
+  <section class="section section--tight small" aria-labelledby="earlier">
     <div class="container">
-      <SectionHeading eyebrow="Before that" title="Earlier experience" id="earlier" />
+      <SectionHeading title="Earlier experience" id="earlier" />
       <ol class="tl">
         {earlierRoles.map((role) => (
           <li>
             <div class="tl__row">
               <p class="tl__when">{role.period}</p>
               <div>
-                <h3 class="tl__role" style="font-size:var(--step-1);">{role.title}</h3>
+                <h3 class="tl__role">{role.title}</h3>
                 <p class="tl__org">{role.org}</p>
                 <p>{role.summary}</p>
               </div>
@@ -101,20 +100,19 @@ const schemas = [
   </section>
 
   <!-- Education ---------------------------------------------------------- -->
-  <section class="section section--sand section--ruled" aria-labelledby="education">
+  <section class="section section--sand" aria-labelledby="education">
     <div class="container">
       <SectionHeading
-        eyebrow="Education"
         title="Graduate study"
         id="education"
         intro="Deliberately technical: search strategy increasingly depends on being able to query data directly and understand how systems store and retrieve information."
       />
-      <div class="grid grid--2" style="align-items:start;">
+      <div class="grid grid--2">
         <div>
-          <h3 style="font-size:var(--step-2);">{education.degree}</h3>
+          <h3>{education.degree}</h3>
           <p class="tl__org">{education.school}</p>
-          <p class="text-muted" style="font-size:var(--step--1);">Also: {education.prior}</p>
-          <dl class="facts" style="margin-top:var(--sp-3);">
+          <p>Also: {education.prior}</p>
+          <dl class="facts">
             <div>
               <dt>Concentration</dt>
               <dd>{education.concentration}</dd>
@@ -130,13 +128,13 @@ const schemas = [
           </dl>
         </div>
         <div>
-          <h3 style="font-size:var(--step-1);">Why it's relevant</h3>
-          <p style="margin-bottom:0.75rem;">
+          <h3 style="margin-bottom:12px;">Why it’s relevant</h3>
+          <p>
             The analytics side of search work has outgrown platform reporting. Being able to work with
             data directly — in SQL, against real schemas — changes what questions you can ask of
             performance data.
           </p>
-          <p style="margin-bottom:0;">
+          <p>
             It also supports the product work: designing a measurement system requires a data model,
             not just a dashboard concept.
           </p>
@@ -146,10 +144,9 @@ const schemas = [
   </section>
 
   <!-- Specialties -------------------------------------------------------- -->
-  <section class="section section--tight section--ruled" aria-labelledby="specialties">
+  <section class="section section--tight" aria-labelledby="specialties">
     <div class="container">
       <SectionHeading
-        eyebrow="Specialties"
         title="Skills and focus areas"
         id="specialties"
       />
@@ -163,11 +160,11 @@ const schemas = [
   </section>
 
   <CTA
-    title="The full résumé is one page away."
-    body="Résumé highlights and a downloadable PDF, or go straight to the case studies for method and implementation detail."
-    primaryHref="/resume/"
-    primaryLabel="View résumé"
-    secondaryHref="/work/"
-    secondaryLabel="See case studies"
+    body="Want the short version? The résumé has a PDF you can forward."
+    links={[
+      { href: '/contact/', label: 'Get in touch' },
+      { href: '/resume/', label: 'Résumé' },
+      { href: '/work/', label: 'Case studies' },
+    ]}
   />
 </BaseLayout>

@@ -1,124 +1,177 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import ProjectList from '../components/ProjectList.astro';
-import AnswerBlock from '../components/AnswerBlock.astro';
-import ExpertiseCard from '../components/ExpertiseCard.astro';
+import Tile from '../components/Tile.astro';
+import Tick from '../components/Tick.astro';
 import CTA from '../components/CTA.astro';
-import { education } from '../data/site';
-import { featuredProjects } from '../data/projects';
-import { expertise } from '../data/experience';
+import { shapes } from '../data/art';
+import { projects } from '../data/projects';
+import { appGroups } from '../data/apps';
+import { site } from '../data/site';
 import { url } from '../lib/paths';
-import { faqSchema } from '../lib/schema';
 
-const answers = [
-  {
-    q: 'What does Tina Williamson specialize in?',
-    a: 'Tina Williamson specializes in SEO, generative engine optimization (GEO) and answer engine optimization (AEO): organic search strategy, technical SEO, structured data, local search, content systems, and analytics in Google Analytics 4 and Google Search Console. Her recent work has focused on multifamily property marketing at portfolio scale and on measuring brand visibility inside AI-driven answer systems.',
-  },
-  {
-    q: 'What is generative engine optimization (GEO)?',
-    a: 'Generative engine optimization is the practice of making a brand accurately and consistently represented in answers produced by AI systems such as Google AI Overviews, ChatGPT, Gemini and Perplexity. It builds on technical SEO and content strategy, and adds entity clarity, fact consistency across sources, retrievable page structure, and measurement of citation presence.',
-  },
+const hello = [...'Hi there!'].map((c) => (c === ' ' ? '\u00a0' : c));
+
+const steps = [
+  { href: '#solved', title: 'Find the cause', text: 'Audits, data and hard questions' },
+  { href: '#work', title: 'Fix it', text: 'From strategy through the build' },
+  { href: '#toolbox', title: 'Make it stick', text: 'Training and repeatable workflows' },
 ];
 
-/* Fictional communities from CiteRoll's sample portfolio. */
-const named = [
-  { name: 'Maple Ridge Flats', pct: 76 },
-  { name: 'Aspen Trail Apartments', pct: 46 },
-  { name: 'Stonebrook Commons', pct: 43 },
-  { name: 'Lakemont Senior Residences', pct: 27 },
+const solved = [
+  { p: 'A dashboard made organic leads look far too expensive.', d: 'I checked it against GA4, Search Console and CRM lead data. The panel was overstating cost per lead by more than 5x.' },
+  { p: 'Nobody could tell whether AI assistants were naming a property.', d: 'Rank trackers can’t show that, so I built CiteRoll. It asks AI tools real renter questions on a schedule and scores who gets named and cited.' },
+  { p: 'Residents, partners and funders all needed different things from one housing website.', d: 'I mapped the site around what each visitor came to do, then designed and built it for Douglas County Housing Partnership.' },
+  { p: 'Dozens of property websites, each in its own local market, and one shared team.', d: 'I built a repeatable method: get the facts right, research each local market, then optimize. It ran at roughly 20 properties a month.' },
 ];
-const featured = [...featuredProjects].sort((a, b) => Number(!!b.cover) - Number(!!a.cover));
+
+const tools = ['Search Console', 'Google Analytics 4', 'Looker Studio', 'Screaming Frog', 'Semrush', 'Business Profile', 'JSON-LD', 'SQL', 'Claude', 'Gemini', 'ChatGPT', 'Perplexity'];
+
+const skills = [
+  { t: 'Search strategy', d: 'Multi-location SEO, local search and structured data for 40+ client websites.', i: '<circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/>' },
+  { t: 'AI answers', d: 'GEO and AEO: clear entities, consistent facts, and tracking who gets cited.', i: '<path d="M5 6h22v15H15l-6 5v-5H5Z"/><path d="M11 13h10"/>' },
+  { t: 'Data', d: 'GA4, Search Console, Looker Studio and SQL, turned into a next step.', i: '<path d="M6 26V16M13 26V8M20 26v-7M27 26V5"/>' },
+  { t: 'Building', d: 'I build what I recommend: websites, plugins, dashboards and apps.', i: '<path d="M11 9l-7 7l7 7M21 9l7 7l-7 7M18 6l-4 20"/>' },
+];
+
+/* Case studies first, then apps in an order that alternates the tile colours. */
+const groupKeys = ['mkt', 'data', 'life'];
+const order = ['brand', 'sun', 'cookie', 'stack', 'habla', 'budget', 'social', 'photo', 'recall', 'soccer', 'wear', 'moody'];
+const tiles = [
+  ...projects.map((p) => ({
+    art: p.art, problem: p.problem, name: p.shortName, text: p.short, status: p.status,
+    href: `/work/${p.slug}/`, keys: p.art === 'citeroll' ? 'case mkt' : 'case',
+  })),
+  ...appGroups
+    .flatMap((g, i) => g.apps.map((a) => ({ art: a.art, problem: a.problem, name: a.name, text: a.short, status: a.status, href: undefined, keys: groupKeys[i] })))
+    .filter((a) => order.includes(a.art))
+    .sort((a, b) => order.indexOf(a.art) - order.indexOf(b.art)),
+];
+const filters = [
+  { k: 'all', label: 'Everything' },
+  { k: 'case', label: 'Case studies' },
+  { k: 'mkt', label: 'Marketing tools' },
+  { k: 'data', label: 'Data and learning' },
+  { k: 'life', label: 'Everyday life' },
+].map((f) => ({ ...f, n: f.k === 'all' ? tiles.length : tiles.filter((t) => t.keys.split(' ').includes(f.k)).length }));
 ---
 
 <BaseLayout
   title="Tina Williamson — Senior SEO, GEO & AEO Strategist"
   exactTitle={true}
-  description="Senior SEO, GEO and AEO strategist. 10+ years in search, leading organic strategy across a portfolio of 40+ client websites — plus the implementation."
+  description="I solve SEO and AI search problems. Senior SEO, GEO and AEO strategist with 10+ years in search, leading strategy for 40+ client websites."
   path="/"
-  schemas={[faqSchema(answers)]}
 >
-  <Hero
-    lead="10+ years in search. I lead multi-location SEO, AEO and GEO for 40+ client websites, train the team that delivers it, and implement the technical work myself."
-    meta="Marketing Specialist, SEO and Digital Strategy at REACH by RentCafé / Yardi"
-  >
-    <Fragment slot="title">I lead search strategy at portfolio scale, and build what I recommend.</Fragment>
-
-    <Fragment slot="actions">
-      <p class="btn-row">
-        <a class="btn btn--primary" href={url('/work/')}>See my work</a>
-        <a class="btn btn--ghost" href={url('/resume/')}>Read my résumé</a>
-      </p>
-    </Fragment>
-
-    <Fragment slot="aside">
-      <figure class="answer">
-        <p class="answer__q">When a renter asks AI where to live, which communities get named?</p>
-        <p class="answer__k">AI visibility over 90 days, 125 monitored answers per property</p>
-        <ul class="answer__bars">
-          {named.map((n) => (
-            <li>
-              <span>{n.name}</span>
-              <b>{n.pct}%</b>
-              <i style={`width:${n.pct}%`} aria-hidden="true"></i>
-            </li>
-          ))}
-        </ul>
-        <figcaption>
-          From <a href={url('/work/ai-visibility-platform/')}>CiteRoll</a>, the measurement platform I
-          built. Fictional sample communities, not real results.
-        </figcaption>
-      </figure>
-    </Fragment>
-  </Hero>
-
-  <section class="section" aria-labelledby="selected-work">
-    <div class="container">
-      <SectionHeading title="Selected work" id="selected-work" linkHref={url('/work/')} linkLabel="All work" />
-      <ProjectList projects={featured} />
+  <div class="hero">
+    <div class="side" aria-hidden="true">
+      <svg viewBox="0 0 280 460">
+        <defs><clipPath id="s"><path d={shapes.side} /></clipPath></defs>
+        <path d={shapes.side} fill="#161616" />
+        <g clip-path="url(#s)" set:html={shapes.linesSide} />
+      </svg>
     </div>
-  </section>
-
-  <section class="section section--sand" aria-labelledby="experience-snapshot">
-    <div class="container">
-      <SectionHeading title="Where I've done this work" id="experience-snapshot" linkHref={url('/experience/')} linkLabel="Full experience" />
-      <dl class="rows">
-        <div><dt>Now</dt><dd>Marketing Specialist, SEO and Digital Strategy at REACH by RentCafé / Yardi: strategy across 40+ client websites, plus structured data, implementation and QA.</dd></div>
-        <div><dt>Leading people</dt><dd>I lead a 6-person training committee and train new Marketing Specialists. Earlier I led marketing teams of three and four, and served in the U.S. Navy from 2003 to 2014.</dd></div>
-        <div><dt>Building process</dt><dd>I wrote the team's SEO training curriculum and the onboarding, optimization and reporting workflows it delivers against, and automate repeat content and QA work with custom Claude Skills.</dd></div>
-        <div><dt>Scale</dt><dd>A portfolio of about 46 properties at one point, onboarding and optimizing roughly 20 a month.</dd></div>
-        <div><dt>Studying</dt><dd>{education.degree}, {education.concentration}, at {education.school} ({education.status.toLowerCase()}).</dd></div>
-      </dl>
+    <div class="sd" aria-hidden="true" set:html={shapes.dotsSide} />
+    <div class="w">
+      <div class="txt">
+        <p class="hey"><span class="sr-only">Hi there!</span><span aria-hidden="true">{hello.map((c) => <i>{c}</i>)}</span></p>
+        <h1>I’m Tina Williamson. <span class="nb">I solve</span> <span class="mk">SEO and AI search problems</span>.</h1>
+        <p class="lead">I’m a search strategist with 10+ years of finding out why something isn’t working, then fixing it. Today I lead SEO, AEO and GEO for 40+ client websites.</p>
+        <div class="row">
+          <a class="btn y" href="#solved">See what I’ve solved</a>
+          <a class="btn" href={url('/contact/')}>Get in touch</a>
+        </div>
+      </div>
+      <div class="me">
+        <div class="d" aria-hidden="true" set:html={shapes.dotsGrey} />
+        <svg viewBox="0 0 710 625" role="img" aria-label="Tina Williamson">
+          <defs><clipPath id="h"><path d={shapes.hero} /></clipPath></defs>
+          <path d={shapes.hero} fill="#ffc02e" />
+          <g clip-path="url(#h)"><image href={url('/images/tina-williamson.webp')} x="150" y="22" width="552" height="713" /></g>
+        </svg>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <section class="section" aria-labelledby="expertise">
-    <div class="container">
-      <SectionHeading title="What the work involves" id="expertise" />
-      <div class="folds">
-        {expertise.map((item) => <ExpertiseCard item={item} />)}
+  <div class="w roles">
+    {steps.map((s) => <a class="role" href={s.href}><i><Tick /></i><span><b>{s.title}</b>{s.text}</span></a>)}
+  </div>
+
+  <section class="hi">
+    <div class="w">
+      <div class="stage">
+        <svg viewBox="0 0 630 520" aria-hidden="true"><path d={shapes.about} fill="#ffc02e" /></svg>
+        <b>I solve<br />problems!</b>
+        <img class="s1" src={url('/images/projects/ai-visibility/overview.webp')} width="1000" height="822" loading="lazy" decoding="async" alt="CiteRoll dashboard with fictional sample data" />
+        <img class="s2" src={url('/images/projects/dchp/homepage-mobile.webp')} width="640" height="1109" loading="lazy" decoding="async" alt="Douglas County Housing Partnership website on a phone" />
+      </div>
+      <div>
+        <h2>I don’t just make stuff</h2>
+        <p>Every project here starts with something that isn’t working: a number that looks wrong, a brand AI never mentions, a website people get lost in. I find out why before I touch anything.</p>
+        <p>Sometimes the answer is a better strategy. Sometimes it’s cleaner data or a trained team. And when the right tool doesn’t exist, I build it.</p>
       </div>
     </div>
   </section>
 
-  <section class="section section--sand" aria-label="Common questions">
-    <div class="container grid grid--2" style="gap:var(--sp-6);align-items:start;">
-      {answers.map((a) => (
-        <AnswerBlock question={a.q} level={2}>
-          <p>{a.a}</p>
-        </AnswerBlock>
-      ))}
+  <section class="solved" id="solved">
+    <div class="w">
+      <h2>Problems I’ve solved</h2>
+      <ul>{solved.map((c) => <li><h3>{c.p}</h3><i><Tick /></i><p>{c.d}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="do" id="toolbox">
+    <div class="w">
+      <div>
+        <h2>What’s in my toolbox</h2>
+        <p>The problem picks the tool. These are the ones I reach for most.</p>
+        <ul class="tools">{tools.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <ul class="c">
+        {skills.map((s) => (
+          <li>
+            <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" set:html={s.i} /></svg></span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="dark quick">
+    <svg class="t" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={shapes.linesQuick} />
+    <div class="w">
+      <div>
+        <h2>The quick version</h2>
+        <a class="btn y" href={url('/experience/')}>Read the long one</a>
+      </div>
+      <dl>
+        <dt>Experience</dt><dd>10+ years in search</dd>
+        <dt>Now</dt><dd>REACH by RentCafé / Yardi</dd>
+        <dt>Studying</dt><dd>M.S. in Information Technology, data science, Cal State Fullerton (in progress)</dd>
+        <dt>Before</dt><dd>U.S. Navy, 2003 to 2014</dd>
+        <dt>Based in</dt><dd>Camarillo, California, working remotely</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="w">
+      <h2>What was the problem?</h2>
+      <p class="intro">Four case studies, plus apps I designed and built with AI coding tools. Each one answers a problem and says how far along it is.</p>
+      <div class="flt" role="group" aria-label="Filter projects">
+        {filters.map((f) => <button type="button" data-f={f.k} aria-pressed={f.k === 'all' ? 'true' : 'false'}>{f.label} <sup>{f.n}</sup></button>)}
+      </div>
+      <p class="sr-only" role="status" id="flt-status"></p>
+      <ul class="tiles">{tiles.map((t) => <Tile {...t} />)}</ul>
     </div>
   </section>
 
   <CTA
-    title="If you're hiring for search, AI visibility or analytics."
-    body="I'd rather have a conversation than trade documents. The case studies go deeper on method and implementation; the résumé has the chronology."
-    primaryHref="/contact/"
-    primaryLabel="Get in touch"
-    secondaryHref="/resume/"
-    secondaryLabel="View résumé"
+    body="Have a search, AI visibility or analytics problem nobody has cracked yet? I’d like to hear about it."
+    links={[
+      { href: `mailto:${site.email}`, label: 'Email me' },
+      { href: site.linkedin, label: 'LinkedIn' },
+      { href: '/resume/', label: 'Résumé' },
+    ]}
   />
 </BaseLayout>

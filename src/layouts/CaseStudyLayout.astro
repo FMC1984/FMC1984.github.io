@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CaseStudyMeta from '../components/CaseStudyMeta.astro';
 import ProjectList from '../components/ProjectList.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import Art from '../components/Art.astro';
 import CTA from '../components/CTA.astro';
 import { site } from '../data/site';
 import type { Project } from '../data/projects';
@@ -56,9 +57,12 @@ const related = relatedProjects(project.slug);
 
   <div class="container">
     <header class="cs-header">
-      <p class="eyebrow">Case study · {project.org}</p>
-      <h1 class="cs-header__title">{project.headline}</h1>
-      <p class="cs-header__summary">{project.summary}</p>
+      <div>
+        <p class="ask">The problem:{' '}<span class="mk">{project.problem}</span></p>
+        <h1>{project.headline}</h1>
+        <p class="lead">{project.summary}</p>
+      </div>
+      <Art name={project.art} />
     </header>
 
     <CaseStudyMeta project={project} />
@@ -66,7 +70,7 @@ const related = relatedProjects(project.slug);
 
   <div class="container cs-body">
     <div class="cs-body__grid">
-      <div class="prose measure-wide">
+      <div class="prose">
         <details class="more toc-small">
           <summary>On this page</summary>
           <ul>
@@ -76,31 +80,34 @@ const related = relatedProjects(project.slug);
         <slot />
       </div>
 
-      <aside class="cs-toc" aria-labelledby="toc-heading">
+      <aside class="cs-toc" aria-label="About this case study">
+        <div>
+        <nav aria-labelledby="toc-heading">
         <h2 id="toc-heading">On this page</h2>
         <ol>
           {sections.map((s) => (
             <li><a href={`#${s.id}`}>{s.label}</a></li>
           ))}
         </ol>
+        </nav>
 
         {(project.repoUrl || project.demoUrl || project.dataSource) && (
           <>
-            <h2 style="margin-top:2rem;">Project links</h2>
-            <ul style="list-style:none;margin:0;padding:0;">
+            <h2>Project links</h2>
+            <ul>
               {project.repoUrl && (
-                <li style="padding:var(--sp-1) 0;">
+                <li>
                   <a href={project.repoUrl} rel="noopener">Source code</a>
                 </li>
               )}
               {project.demoUrl && (
-                <li style="padding:var(--sp-1) 0;">
+                <li>
                   <a href={project.demoUrl} rel="noopener">Live dashboard</a>
                 </li>
               )}
               {project.dataSource && (
-                <li style="padding:var(--sp-1) 0;color:var(--c-body);">
-                  <span style="display:block;font-size:var(--step--1);font-weight:600;color:var(--c-muted);">Data</span>
+                <li>
+                  <b>Data:</b>{' '}
                   {project.dataSource}
                 </li>
               )}
@@ -108,20 +115,20 @@ const related = relatedProjects(project.slug);
           </>
         )}
 
-        <h2 style="margin-top:2rem;">Tools</h2>
-        <ul style="list-style:none;margin:0;padding:0;">
+        <h2>Tools</h2>
+        <ul>
           {project.tools.map((t) => (
-            <li style="padding:var(--sp-1) 0;color:var(--c-body);">{t}</li>
+            <li>{t}</li>
           ))}
         </ul>
+        </div>
       </aside>
     </div>
   </div>
 
-  <section class="section section--sand section--ruled">
+  <section class="section section--sand">
     <div class="container">
       <SectionHeading
-        eyebrow="Related work"
         title="More case studies"
         linkHref={url('/work/')}
         linkLabel="All work"
@@ -131,9 +138,7 @@ const related = relatedProjects(project.slug);
   </section>
 
   <CTA
-    title="Happy to talk specifics."
-    body="If you're hiring for search strategy, GEO/AEO or technical SEO work, I'd rather have a conversation than trade documents."
-    primaryHref="/contact/"
-    primaryLabel="Get in touch"
+    body="Have a problem like this one? I’m happy to talk specifics."
+    links={[{ href: '/contact/', label: 'Get in touch' }, { href: '/work/', label: 'All work' }]}
   />
 </BaseLayout>

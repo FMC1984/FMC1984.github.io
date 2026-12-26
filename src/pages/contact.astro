@@ -40,25 +40,24 @@ const schemas = [
   </div>
 
   <Hero
-    eyebrow="Contact"
-    compact={true}
+    art="contact"
     lead="Email is the most reliable way to reach me. Happy to talk about roles, or about the work itself."
   >
-    <Fragment slot="title">Get in touch</Fragment>
+    <Fragment slot="title">Got a problem? <span class="mk">Send it over.</span></Fragment>
     <Fragment slot="actions">
       <p class="btn-row">
-        <a class="btn btn--primary" href={`mailto:${site.email}`}>Email me</a>
-        <a class="btn btn--ghost" href={url('/resume/')}>View résumé</a>
+        <a class="btn y" href={`mailto:${site.email}`}>Email me</a>
+        <a class="btn" href={url('/resume/')}>View résumé</a>
       </p>
     </Fragment>
   </Hero>
 
-  <section class="section section--tight section--ruled">
+  <section class="section section--tight">
     <div class="container">
-      <div class="grid grid--2" style="align-items:start;gap:var(--sp-6);">
+      <div class="grid grid--2">
         <div>
-          <h2 style="font-size:var(--step-2);">Direct</h2>
-          <dl class="facts" style="max-width:34rem;">
+          <h2>Where to find me</h2>
+          <dl class="facts" style="margin-top:20px;">
             <div>
               <dt>Email</dt>
               <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
@@ -79,14 +78,14 @@ const schemas = [
 
         </div>
 
-        <div class="card">
-          <h2 style="font-size:var(--step-1);">What I'm looking for</h2>
+        <div class="panel">
+          <h2>What I’m looking for</h2>
           <p>
             <strong>Senior Strategist, Manager or Director</strong> roles in SEO, GEO and
             AEO — ideally where strategy and the technical work sit with the same person,
             or with a team I'm responsible for, rather than split across two orgs.
           </p>
-          <ul style="padding-left:1.1rem;margin:0 0 var(--sp-3);">
+          <ul class="plain">
             <li>Organic search strategy at portfolio or program scale</li>
             <li>GEO and AEO — AI search visibility and entity strategy</li>
             <li>Technical SEO and structured data</li>

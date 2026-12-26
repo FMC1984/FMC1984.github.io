@@ -2,13 +2,13 @@
 
 Portfolio site for **Tina Williamson** — SEO, GEO & AI Search Strategist.
 
-Dark editorial: cool near-black ground, antique gold, system serif headlines.
-The palette is sampled from Tina's LinkedIn banner so the site and her profile
-read as one brand.
+White page, marigold shapes, black type. IBM Plex Mono for headings, DM Sans for
+reading, Caveat for the handwritten lines. All three are self-hosted under the
+SIL Open Font License (see `src/assets/fonts/LICENSES.txt`).
 
-Built with [Astro](https://astro.build), plain HTML and CSS, and about twenty
-lines of JavaScript (the mobile menu). No UI framework, no CSS framework, no
-webfonts, no analytics by default, no backend. It builds to static files and
+Built with [Astro](https://astro.build), plain HTML and CSS, and a small
+script for the homepage filters and movement. No UI framework, no CSS framework,
+no analytics by default, no backend. It builds to static files and
 deploys to GitHub Pages.
 
 ---
@@ -65,6 +65,8 @@ Then open <http://localhost:4321>.
     │   ├── BaseLayout.astro        every page
     │   └── CaseStudyLayout.astro   every case study
     ├── data/
+    │   ├── art.ts                  every drawing and background shape (SVG)
+    │   ├── apps.ts                 apps and tools, problem first
     │   ├── site.ts                 name, contact, nav, specialties, tools
     │   ├── projects.ts             case-study metadata
     │   └── experience.ts           roles and expertise areas
@@ -82,14 +84,10 @@ Then open <http://localhost:4321>.
     │       ├── index.astro         /work/
     │       └── <slug>.astro        /work/<slug>/
     └── styles/global.css           the entire design system
-                                    (`:root` is the dark theme; the original
-                                     warm-ivory palette lives under
-                                     `:root[data-theme="light"]` — set that
-                                     attribute on `<html>` to switch back)
 ```
 
 **Components:** `BaseHead` (all meta tags), `Schema` (JSON-LD), `Nav`, `Footer`,
-`Hero`, `SectionHeading`, `ProjectCard`, `CaseStudyMeta`, `ExpertiseCard`,
+`Hero`, `SectionHeading`, `ProjectList`, `AppList`, `Tile`, `Art`, `Tick`, `CaseStudyMeta`, `ExpertiseCard`,
 `AnswerBlock`, `CTA`, `Breadcrumbs`, `ImagePlaceholder`.
 
 ---
@@ -467,25 +465,19 @@ The site is built to be an example of the work, so a few things are deliberate.
 - Factual, scoped claims; no invented metrics
 
 **Performance**
-- No webfonts. Headlines use a system serif stack, body copy a system sans stack,
-  so there are zero font requests and no layout shift from font swapping
-- The gold line-work closing the hero is inline SVG generated at build time —
-  about 4 KB in the HTML, versus ~150 KB for the equivalent JPEG, and it stays
-  sharp at any resolution
+- Four small font files, self-hosted, with the two that matter most preloaded
+- Drawings and background shapes are inline SVG from `src/data/art.ts`
 - One stylesheet, no CSS framework
-- ~20 lines of JavaScript total, inline, for the mobile menu
-- No images in the chrome of the site; the hero figure is CSS and text
+- One small script: homepage filters, and movement that starts on scroll
 
 **Accessibility**
 - Skip link to main content
 - Visible focus rings on everything interactive
-- The mobile menu is a real `<button>` with `aria-expanded`, closes on `Escape`
+- The full menu shows at every width, so there is nothing to open on a phone
 - Semantic landmarks: `<header>`, `<nav aria-label>`, `<main>`, `<footer>`
 - `aria-current="page"` on the active nav item
-- Text contrast meets WCAG AA throughout — every token pair is 6.3:1 or better
-- Interactive borders use `--c-control` at 3.3:1, satisfying WCAG 1.4.11 for
-  non-text contrast (a card hairline can be subtle; a button's edge cannot)
-- `prefers-reduced-motion` honoured
+- Marigold is only ever a fill or a highlighter behind black type
+- `prefers-reduced-motion` honoured: nothing moves and nothing is hidden
 
 ---
 

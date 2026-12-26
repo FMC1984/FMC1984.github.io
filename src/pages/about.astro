@@ -14,10 +14,20 @@ import { breadcrumbSchema, profilePageSchema, faqSchema } from '../lib/schema';
 const path = '/about/';
 const origin = Astro.site ? Astro.site.origin.replace(/\/$/, '') : site.origin;
 
-const answer = {
-  q: 'What types of search strategies does Tina work on?',
-  a: 'Organic search strategy for websites and large website portfolios; technical SEO including structured data, crawlability and Core Web Vitals; local search and Google Business Profile optimization; content and FAQ systems built around search intent; GEO and AEO strategy for AI Overviews and answer engines; and analytics work in Google Analytics 4 and Google Search Console to turn performance data into prioritized recommendations.',
-};
+const answers = [
+  {
+    q: 'What does Tina Williamson specialize in?',
+    a: 'Tina Williamson specializes in SEO, generative engine optimization (GEO) and answer engine optimization (AEO): organic search strategy, technical SEO, structured data, local search, content systems, and analytics in Google Analytics 4 and Google Search Console. Her recent work has focused on multifamily property marketing at portfolio scale and on measuring brand visibility inside AI-driven answer systems.',
+  },
+  {
+    q: 'What is generative engine optimization (GEO)?',
+    a: 'Generative engine optimization is the practice of making a brand accurately and consistently represented in answers produced by AI systems such as Google AI Overviews, ChatGPT, Gemini and Perplexity. It builds on technical SEO and content strategy, and adds entity clarity, fact consistency across sources, retrievable page structure, and measurement of citation presence.',
+  },
+  {
+    q: 'What types of search strategies does Tina work on?',
+    a: 'Organic search strategy for websites and large website portfolios; technical SEO including structured data, crawlability and Core Web Vitals; local search and Google Business Profile optimization; content and FAQ systems built around search intent; GEO and AEO strategy for AI Overviews and answer engines; and analytics work in Google Analytics 4 and Google Search Console to turn performance data into prioritized recommendations.',
+  },
+];
 
 const schemas = [
   profilePageSchema(origin, absolute(path, Astro.site)),
@@ -25,7 +35,7 @@ const schemas = [
     { name: 'Home', item: absolute('/', Astro.site) },
     { name: 'About' },
   ]),
-  faqSchema([answer]),
+  faqSchema(answers),
 ];
 ---
 
@@ -41,19 +51,18 @@ const schemas = [
   </div>
 
   <Hero
-    eyebrow="About"
-    compact={true}
+    art="photo"
     lead="I'm a search strategist. The short version: I started in search, kept following the work into analytics and implementation, and now spend most of my time on the question of how brands stay visible as search turns into answers."
   >
     <Fragment slot="title">
-      Search strategy that doesn't stop at the handoff.
+      Search strategy that <span class="mk">doesn’t stop at the handoff</span>.
     </Fragment>
   </Hero>
 
   <!-- Story -------------------------------------------------------------- -->
-  <section class="section section--tight section--ruled">
+  <section class="section section--tight">
     <div class="container">
-      <div class="grid grid--2" style="gap:var(--sp-6);align-items:start;">
+      <div class="grid grid--2">
         <div class="prose">
           <h2>How I got here</h2>
           <p>
@@ -90,9 +99,8 @@ const schemas = [
           </p>
         </div>
 
-        <div>
-          <div class="card">
-            <h2 style="font-size:var(--step-1);">In short</h2>
+        <div class="panel">
+            <h2>In short</h2>
             <dl class="facts">
               <div>
                 <dt>Focus</dt>
@@ -119,22 +127,15 @@ const schemas = [
                 <dd>{site.location}</dd>
               </div>
             </dl>
-          </div>
-          <div style="margin-top:var(--sp-5);">
-  <AnswerBlock question={answer.q} level={2}>
-              <p>{answer.a}</p>
-            </AnswerBlock>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- What I work on ----------------------------------------------------- -->
-  <section class="section section--sand section--ruled" aria-labelledby="what-i-work-on">
+  <section class="section section--sand" aria-labelledby="what-i-work-on">
     <div class="container">
       <SectionHeading
-        eyebrow="What I work on"
         title="Six areas, one practice"
         id="what-i-work-on"
         intro="These aren't separate services. A typical engagement starts in one and immediately needs two others."
@@ -146,66 +147,60 @@ const schemas = [
   </section>
 
   <!-- How I work --------------------------------------------------------- -->
-  <section class="section section--ruled" aria-labelledby="how-i-work">
+  <section class="section" aria-labelledby="how-i-work">
     <div class="container">
-      <SectionHeading eyebrow="Approach" title="How I work" id="how-i-work" />
-      <div class="grid grid--2 grid--3">
-        <div class="card--plain">
-          <h3 style="font-size:var(--step-1);">Diagnose before prescribing</h3>
-          <p class="text-muted" style="font-size:var(--step--1);margin:0;">
+      <SectionHeading title="How I work" id="how-i-work" />
+      <ul class="how">
+        <li>
+          <h3>Diagnose before prescribing</h3>
+          <p>
             Search Console, GA4 and the actual pages first. Recommendations that skip the diagnosis
             tend to be a list of best practices rather than a plan.
           </p>
-        </div>
-        <div class="card--plain">
-          <h3 style="font-size:var(--step-1);">Build the method, not just the fix</h3>
-          <p class="text-muted" style="font-size:var(--step--1);margin:0;">
+        </li>
+        <li>
+          <h3>Build the method, not just the fix</h3>
+          <p>
             Anything that has to happen across many properties or pages needs to be documented,
             checkable and repeatable by someone else.
           </p>
-        </div>
-        <div class="card--plain">
-          <h3 style="font-size:var(--step-1);">Own the implementation</h3>
-          <p class="text-muted" style="font-size:var(--step--1);margin:0;">
+        </li>
+        <li>
+          <h3>Own the implementation</h3>
+          <p>
             I'd rather implement and QA the change than write a specification and hope. It's also how
             recommendations stay realistic.
           </p>
-        </div>
-      </div>
-      <details class="more">
-        <summary>Three more: AI, evidence and writing</summary>
-        <div class="grid grid--2 grid--3">
-        <div class="card--plain">
-          <h3 style="font-size:var(--step-1);">Use AI where it's actually better</h3>
-          <p class="text-muted" style="font-size:var(--step--1);margin:0;">
+        </li>
+        <li>
+          <h3>Use AI where it’s actually better</h3>
+          <p>
             Research breadth, pattern-finding across many sites, first-draft structure, and
             implementation speed. Not unsupervised publishing.
           </p>
-        </div>
-        <div class="card--plain">
-          <h3 style="font-size:var(--step-1);">Say what the data supports</h3>
-          <p class="text-muted" style="font-size:var(--step--1);margin:0;">
+        </li>
+        <li>
+          <h3>Say what the data supports</h3>
+          <p>
             Search work attracts overstatement. I'd rather report scope and process honestly than
             attach a number to something I can't attribute.
           </p>
-        </div>
-        <div class="card--plain">
-          <h3 style="font-size:var(--step-1);">Write for the reader first</h3>
-          <p class="text-muted" style="font-size:var(--step--1);margin:0;">
+        </li>
+        <li>
+          <h3>Write for the reader first</h3>
+          <p>
             Content that's clear to a person is also the content AI systems can extract. Keyword
             stuffing fails both audiences.
           </p>
-        </div>
-        </div>
-      </details>
+        </li>
+      </ul>
     </div>
   </section>
 
   <!-- Tools -------------------------------------------------------------- -->
-  <section class="section section--sand section--ruled" aria-labelledby="tools">
+  <section class="section section--sand" aria-labelledby="tools">
     <div class="container">
       <SectionHeading
-        eyebrow="Toolset"
         title="Tools and platforms"
         id="tools"
         intro="The tools matter less than the questions you bring to them, but these are the ones I'm in regularly."
@@ -226,12 +221,22 @@ const schemas = [
     </div>
   </section>
 
+  <section class="section" aria-label="Common questions">
+    <div class="container answers">
+      {answers.map((a) => (
+        <AnswerBlock question={a.q} level={2}>
+          <p>{a.a}</p>
+        </AnswerBlock>
+      ))}
+    </div>
+  </section>
+
   <CTA
-    title="Want the longer version?"
     body="The case studies go deeper on method and implementation, and the experience page covers roles and ownership."
-    primaryHref="/work/"
-    primaryLabel="View case studies"
-    secondaryHref="/experience/"
-    secondaryLabel="See experience"
+    links={[
+      { href: '/contact/', label: 'Get in touch' },
+      { href: '/work/', label: 'Case studies' },
+      { href: '/experience/', label: 'Experience' },
+    ]}
   />
 </BaseLayout>

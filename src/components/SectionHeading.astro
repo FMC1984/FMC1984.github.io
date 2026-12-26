@@ -1,6 +1,5 @@
 ---
 interface Props {
-  eyebrow?: string;
   title: string;
   intro?: string;
   /** Heading level — keeps the document outline correct on every page. */
@@ -14,9 +13,9 @@ const { title, intro, level = 2, id, linkHref, linkLabel } = Astro.props;
 const Tag = `h${level}` as 'h2' | 'h3';
 ---
 
-<div class={linkHref ? 'sh sh--split' : 'sh'}>
+<div class="sh">
   <div>
-    <Tag class="sh__title" id={id}>{title}</Tag>
+    <Tag id={id}>{title}</Tag>
     {intro && <p class="sh__intro">{intro}</p>}
   </div>
   {linkHref && linkLabel && (

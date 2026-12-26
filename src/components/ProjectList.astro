@@ -1,19 +1,23 @@
 ---
 import type { Project } from '../data/projects';
-import ProjectCard from './ProjectCard.astro';
+import Art from './Art.astro';
+import { url } from '../lib/paths';
 
-interface Props {
-  projects: Project[];
-  level?: 2 | 3;
-}
+/** Case studies as full-width rows: the problem, then what I did. */
+interface Props { projects: Project[]; level?: 2 | 3 }
 const { projects, level = 3 } = Astro.props;
-const shown = projects.filter((p) => p.cover);
-const rest = projects.filter((p) => !p.cover);
+const Tag = `h${level}` as 'h2' | 'h3';
 ---
 
-{shown.map((p) => <ProjectCard project={p} level={level} />)}
-{rest.length > 0 && (
-  <div class="work-pair">
-    {rest.map((p) => <ProjectCard project={p} level={level} />)}
-  </div>
-)}
+<ul class="cases">
+  {projects.map((p) => (
+    <li class="case tile">
+      <Art name={p.art} />
+      <div>
+        <Tag><a href={url(`/work/${p.slug}/`)}>{p.problem}</a></Tag>
+        <p><b>{p.title}.</b>{' '}{p.summary}</p>
+        <p class="st">My part: {p.role.charAt(0).toLowerCase() + p.role.slice(1)}</p>
+      </div>
+    </li>
+  ))}
+</ul>

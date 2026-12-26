@@ -5,6 +5,8 @@
  */
 import { site } from '../data/site';
 import { absolute, url } from '../lib/paths';
+import mono from '../assets/fonts/ibm-plex-mono-latin-700-normal.woff2?url';
+import sans from '../assets/fonts/dm-sans-latin-400-normal.woff2?url';
 
 interface Props {
   /** Page-specific title. Rendered as "<title> — Tina Williamson" unless `exactTitle`. */
@@ -73,8 +75,14 @@ const ogImageUrl = site.ogImageEnabled ? absolute(site.ogImage, Astro.site) : nu
 {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
 {ogImageUrl && <meta name="twitter:image:alt" content={site.ogImageAlt} />}
 
-<meta name="theme-color" content="#0a0d12" />
-<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="color-scheme" content="light" />
+
+<link rel="preload" href={mono} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+<script is:inline>
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) document.documentElement.classList.add('anim');
+</script>
 
 <link rel="sitemap" href={url('/sitemap-index.xml')} />
 <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />

@@ -16,6 +16,8 @@
  * site can speak to a search audience and a data/analytics audience without
  * either one wading through the other's projects.
  */
+import type { ArtName } from './art';
+
 export type Discipline = 'search' | 'data';
 
 export interface Cover {
@@ -26,6 +28,14 @@ export interface Cover {
 }
 
 export interface Project {
+  /** The problem that started the work. Leads every listing. */
+  problem: string;
+  /** One line for tiles. */
+  short: string;
+  shortName: string;
+  /** Shown under tiles, e.g. 'Case study'. */
+  status: string;
+  art: ArtName;
   /** Real screenshot shown on cards, when one exists. */
   cover?: Cover;
   slug: string;
@@ -67,6 +77,11 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'douglas-county-housing-partnership',
+    problem: 'Too many audiences, one website.',
+    short: 'Planned around what visitors need, then designed and built.',
+    shortName: 'DCHP website',
+    status: 'Case study',
+    art: 'dchp',
     discipline: 'search',
     seoTitle: 'Douglas County Housing Partnership Website',
     metaDescription: 'Strategy through implementation for a housing nonprofit: information architecture, UX, SEO and a custom website I designed and built.',
@@ -91,6 +106,11 @@ export const projects: Project[] = [
   },
   {
     slug: 'ai-visibility-platform',
+    problem: 'Is AI naming your property?',
+    short: 'Tracks which communities AI answers mention and cite.',
+    shortName: 'CiteRoll',
+    status: 'Case study. Deployed, not publicly launched',
+    art: 'citeroll',
     discipline: 'search',
     seoTitle: 'CiteRoll — AI Visibility Platform',
     metaDescription: 'CiteRoll: a platform I designed and built to measure AI search visibility in multifamily — citation presence, fact accuracy, answer monitoring.',
@@ -124,6 +144,11 @@ export const projects: Project[] = [
   },
   {
     slug: 'multifamily-search-optimization',
+    problem: 'Dozens of sites, one shared team.',
+    short: 'A repeatable SEO method that still fits each local market.',
+    shortName: 'Multifamily search',
+    status: 'Case study',
+    art: 'multi',
     discipline: 'search',
     seoTitle: 'Multifamily SEO at Portfolio Scale',
     metaDescription: 'How I run search optimization across dozens of multifamily property websites at once: onboarding, implementation, local search and QA.',
@@ -148,6 +173,11 @@ export const projects: Project[] = [
   },
   {
     slug: 'geo-aeo-search-strategy',
+    problem: 'AI gets the facts wrong.',
+    short: 'Fix the facts at the source, then track who gets cited.',
+    shortName: 'GEO / AEO method',
+    status: 'Case study',
+    art: 'geo',
     discipline: 'search',
     seoTitle: 'A Working Method for GEO and AEO',
     metaDescription: 'My method for GEO and AEO: entity clarity, fact consistency across sources, answer-retrievable content and citation measurement.',

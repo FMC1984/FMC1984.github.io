@@ -62,8 +62,12 @@ const allSchemas = [personSchema(origin), websiteSchema(origin), ...schemas];
     <Footer />
     <script is:inline>
       addEventListener('beforeprint', function () {
+        document.documentElement.classList.remove('anim');
         document.querySelectorAll('details').forEach(function (d) { d.open = true; });
       });
+    </script>
+    <script>
+      import '../scripts/motion.js';
     </script>
   </body>
 </html>

@@ -1,28 +1,24 @@
 ---
+import { shapes } from '../data/art';
 import { url } from '../lib/paths';
 
 interface Props {
-  title: string;
+  title?: string;
   body: string;
-  primaryHref: string;
-  primaryLabel: string;
-  secondaryHref?: string;
-  secondaryLabel?: string;
+  links: { href: string; label: string }[];
 }
-const { title, body, primaryHref, primaryLabel, secondaryHref, secondaryLabel } = Astro.props;
+const { title = 'Let’s talk!', body, links } = Astro.props;
 ---
 
-<section class="cta">
-  <div class="container">
-    <div class="cta__inner">
-      <h2 class="cta__title">{title}</h2>
-      <p class="lead">{body}</p>
-      <p class="btn-row" style="margin-bottom:0;">
-        <a class="btn btn--primary" href={url(primaryHref)}>{primaryLabel}</a>
-        {secondaryHref && secondaryLabel && (
-          <a class="btn btn--ghost" href={url(secondaryHref)}>{secondaryLabel}</a>
-        )}
-      </p>
+<section class="dark talk">
+  <svg class="t" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={shapes.linesTalk} />
+  <div class="b" aria-hidden="true"><svg viewBox="0 0 630 520"><path d={shapes.about} fill="#ffc02e" /></svg></div>
+  <div class="d" aria-hidden="true" set:html={shapes.dotsTalk} />
+  <div class="w">
+    <h2 class="big">{title}</h2>
+    <p>{body}</p>
+    <div class="row">
+      {links.map((l, i) => <a class={i ? 'btn o' : 'btn y'} href={url(l.href)}>{l.label}</a>)}
     </div>
   </div>
 </section>

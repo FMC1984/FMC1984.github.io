@@ -4,7 +4,6 @@ import { join } from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Hero from '../components/Hero.astro';
-import SectionHeading from '../components/SectionHeading.astro';
 import CTA from '../components/CTA.astro';
 import { site, education, specialties } from '../data/site';
 import { roles, earlierRoles } from '../data/experience';
@@ -37,21 +36,20 @@ const schemas = [
   </div>
 
   <Hero
-    eyebrow="Résumé"
-    compact={true}
+    art="resume"
     lead="Highlights below. The PDF is the same content in a format you can forward; the case studies go deeper on method than any résumé can."
   >
-    <Fragment slot="title">Résumé</Fragment>
+    <Fragment slot="title">Résumé: <span class="mk">the short version</span></Fragment>
     <Fragment slot="actions">
       <p class="btn-row">
         {hasPdf ? (
-          <a class="btn btn--primary" href={url(site.resumePdf)} download>
+          <a class="btn y" href={url(site.resumePdf)} download>
             Download résumé (PDF, 2 pages)
           </a>
         ) : (
           <span class="todo">[ADD RESUME PDF: public{site.resumePdf}]</span>
         )}
-        <a class="btn btn--ghost" href={`mailto:${site.email}`}>Email me</a>
+        <a class="btn" href={`mailto:${site.email}`}>Email me</a>
       </p>
       {!hasPdf && (
         <p class="text-muted" style="font-size:var(--step--1);max-width:38rem;">
@@ -63,85 +61,95 @@ const schemas = [
   </Hero>
 
   <!-- Summary ------------------------------------------------------------ -->
-  <section class="section section--tight section--ruled">
+  <section class="section section--tight">
     <div class="container">
-      <div class="grid grid--sidebar">
+      <div class="cv">
         <div>
-          <SectionHeading eyebrow="Summary" title="Profile" level={2} id="profile" />
-          <p class="lead measure" style="margin-bottom:var(--sp-5);">
-            Search strategist with 10+ years in search, leading multi-location SEO, answer engine optimization and
-            generative engine optimization for 40+ client websites. I implement the technical work, automate
-            repeat work with custom Claude Skills and Claude Code, and measure how brands show up in
-            ChatGPT, Perplexity, Gemini, Claude and Google AI Overviews.
-          </p>
+          <section aria-labelledby="profile">
+            <h2 id="profile">Profile</h2>
+            <p class="measure">
+              Search strategist with 10+ years in search, leading multi-location SEO, answer engine optimization and
+              generative engine optimization for 40+ client websites. I implement the technical work, automate
+              repeat work with custom Claude Skills and Claude Code, and measure how brands show up in
+              ChatGPT, Perplexity, Gemini, Claude and Google AI Overviews.
+            </p>
+          </section>
 
-          <SectionHeading eyebrow="Experience" title="Roles" level={2} id="roles" />
-          <ol class="tl" style="margin-bottom:var(--sp-5);">
-            {roles.map((role) => (
-              <li>
-                <div class="tl__row">
-                  <p class="tl__when">{role.period}</p>
-                  <div>
-                    <h3 class="tl__role" style="font-size:var(--step-1);">{role.title}</h3>
-                    <p class="tl__org">{role.org}</p>
-                    <ul>
-                      {role.selected.slice(0, 5).map((x) => <li>{x}</li>)}
-                    </ul>
-                    {role.selected.length > 5 && (
-                      <details class="more">
-                        <summary>{role.selected.length - 5} more from this role</summary>
-                        <ul>
-                          {role.selected.slice(5).map((x) => <li>{x}</li>)}
-                        </ul>
-                      </details>
-                    )}
+          <section aria-labelledby="roles">
+            <h2 id="roles">Roles</h2>
+            <ol class="tl">
+              {roles.map((role) => (
+                <li>
+                  <div class="tl__row">
+                    <p class="tl__when">{role.period}</p>
+                    <div>
+                      <h3 class="tl__role">{role.title}</h3>
+                      <p class="tl__org">{role.org}</p>
+                      <ul>
+                        {role.selected.slice(0, 5).map((x) => <li>{x}</li>)}
+                      </ul>
+                      {role.selected.length > 5 && (
+                        <details class="more">
+                          <summary>{role.selected.length - 5} more from this role</summary>
+                          <ul>
+                            {role.selected.slice(5).map((x) => <li>{x}</li>)}
+                          </ul>
+                        </details>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </li>
-            ))}
-          </ol>
+                </li>
+              ))}
+            </ol>
+          </section>
 
-          <SectionHeading eyebrow="Earlier" title="Earlier experience" level={2} id="earlier" />
-          <ul style="margin-bottom:var(--sp-5);">
-            {earlierRoles.map((r) => (
-              <li><strong>{r.title}</strong>, {r.org} ({r.period})</li>
-            ))}
-          </ul>
+          <section aria-labelledby="earlier">
+            <h2 id="earlier">Earlier experience</h2>
+            <ul class="plain">
+              {earlierRoles.map((r) => (
+                <li><strong>{r.title}</strong>, {r.org} ({r.period})</li>
+              ))}
+            </ul>
+          </section>
 
-          <SectionHeading eyebrow="Built" title="Projects" level={2} id="projects" />
-          <ul>
-            <li><strong>CiteRoll</strong>: AI visibility platform for apartment communities. Deployed, not publicly launched.</li>
-            <li><strong>Brand Studio</strong>: brand-rule-enforced marketing graphics, as a web and Mac app.</li>
-            <li><strong>Clear Cookie Consent</strong>: WordPress consent plugin with a tracker audit and Google Consent Mode v2.</li>
-          </ul>
-          <p style="margin-bottom:var(--sp-5);">
-            <a class="link-more" href={url('/work/#apps')}>See all the apps I’ve built</a>
-          </p>
+          <section aria-labelledby="projects">
+            <h2 id="projects">Projects</h2>
+            <ul class="plain">
+              <li><strong>CiteRoll</strong>: AI visibility platform for apartment communities. Deployed, not publicly launched.</li>
+              <li><strong>Brand Studio</strong>: brand-rule-enforced marketing graphics, as a web and Mac app.</li>
+              <li><strong>Clear Cookie Consent</strong>: WordPress consent plugin with a tracker audit and Google Consent Mode v2.</li>
+            </ul>
+            <p>
+              <a class="link-more" href={url('/work/#apps')}>See all the apps I’ve built</a>
+            </p>
+          </section>
 
-          <SectionHeading eyebrow="Education" title="Education" level={2} id="education" />
-          <p>
-            <strong>{education.degree}</strong>, {education.concentration}<br />
-            {education.school} — {education.status}<br />
-            <span class="text-muted">Focus: {education.focus.join(', ')}</span><br />
-            {education.prior}
-          </p>
+          <section aria-labelledby="education">
+            <h2 id="education">Education</h2>
+            <p>
+              <strong>{education.degree}</strong>, {education.concentration}<br />
+              {education.school} — {education.status}<br />
+              <span class="text-muted">Focus: {education.focus.join(', ')}</span><br />
+              {education.prior}
+            </p>
+          </section>
         </div>
 
         <aside aria-labelledby="skills-heading">
-          <h2 id="skills-heading" style="font-size:var(--step-1);">
+          <h2 id="skills-heading">
             Specialties
           </h2>
-          <ul style="list-style:none;margin:0;padding:0;font-size:var(--step--1);">
+          <ul>
             {specialties.map((s) => (
-              <li style="border-top:1px solid var(--c-rule);padding:0.5rem 0;">{s}</li>
+              <li>{s}</li>
             ))}
           </ul>
 
-          <h2 style="font-size:var(--step-1);margin-top:var(--sp-5);">
+          <h2>
             Certifications
           </h2>
-          <ul style="list-style:none;margin:0;padding:0;font-size:var(--step--1);">
-            <li style="border-top:1px solid var(--c-rule);padding:0.5rem 0;">
+          <ul>
+            <li>
               Google Analytics Certification
             </li>
           </ul>
@@ -151,11 +159,7 @@ const schemas = [
   </section>
 
   <CTA
-    title="Happy to talk specifics."
-    body="If you're hiring for search strategy, GEO/AEO or technical SEO work, I'd rather have a conversation than trade documents."
-    primaryHref="/contact/"
-    primaryLabel="Get in touch"
-    secondaryHref="/experience/"
-    secondaryLabel="Full experience"
+    body="If you’re hiring for search strategy, GEO, AEO or technical SEO, I’d rather have a conversation than trade documents."
+    links={[{ href: '/contact/', label: 'Get in touch' }, { href: '/experience/', label: 'Full experience' }]}
   />
 </BaseLayout>

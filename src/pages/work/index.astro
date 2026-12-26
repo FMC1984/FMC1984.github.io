@@ -34,19 +34,18 @@ const schemas = [
   </div>
 
   <Hero
-    eyebrow="Work"
-    compact={true}
-    lead="Four case studies covering the range of what I do: strategy, measurement system design, implementation at scale, and the methodology underneath. Each one explains what I personally owned."
+    art="work"
+    lead="Four case studies and a set of apps. Each one starts with the problem. The case studies say what I personally owned, and the apps say how far along they are."
   >
-    <Fragment slot="title">Case studies</Fragment>
+    <Fragment slot="title">The problems, and <span class="mk">what I did about them</span></Fragment>
     <Fragment slot="actions">
       <p class="btn-row">
-        <a class="btn btn--ghost" href="#apps">See the apps I’ve built</a>
+        <a class="btn" href="#apps">See the apps I’ve built</a>
       </p>
     </Fragment>
   </Hero>
 
-  <section class="section section--tight section--ruled" aria-labelledby="search-work">
+  <section class="section section--tight" aria-labelledby="search-work">
     <div class="container">
       {dataProjects.length > 0 ? (
         <SectionHeading
@@ -62,10 +61,9 @@ const schemas = [
   </section>
 
   {dataProjects.length > 0 && (
-    <section class="section section--tight section--sand section--ruled" aria-labelledby="data-work">
+    <section class="section section--tight section--sand" aria-labelledby="data-work">
       <div class="container">
         <SectionHeading
-          eyebrow="Practice"
           title={disciplineLabels.data.title}
           intro={disciplineLabels.data.intro}
           id="data-work"
@@ -75,7 +73,7 @@ const schemas = [
     </section>
   )}
 
-  <section class="section section--tight section--sand section--ruled" aria-labelledby="apps">
+  <section class="section section--tight section--sand" aria-labelledby="apps">
     <div class="container">
       <SectionHeading
         title="Apps and tools I’ve built"
@@ -87,11 +85,7 @@ const schemas = [
   </section>
 
   <CTA
-    title="Looking for something specific?"
-    body="If there's a type of work you want to see that isn't here — technical audits, entity strategy, GA4 analysis — ask me directly."
-    primaryHref="/contact/"
-    primaryLabel="Get in touch"
-    secondaryHref="/about/"
-    secondaryLabel="About me"
+    body="If there’s a type of work you want to see that isn’t here, like a technical audit or GA4 analysis, ask me directly."
+    links={[{ href: '/contact/', label: 'Get in touch' }, { href: '/about/', label: 'About me' }]}
   />
 </BaseLayout>
