@@ -37,6 +37,7 @@ export const site = {
 
 export const nav = [
   { href: '/work/', label: 'Work' },
+  { href: '/blog/', label: 'Blog' },
   { href: '/about/', label: 'About' },
   { href: '/experience/', label: 'Experience' },
   { href: '/resume/', label: 'Resume' },

@@ -1,0 +1,11 @@
+---
+/** The checkable part of a prediction. */
+interface Props { bet: string; sure: string; wrong: string }
+const { bet, sure, wrong } = Astro.props;
+---
+
+<dl class="panel bet">
+  <div><dt><span class="mk">My prediction</span></dt><dd>{bet}</dd></div>
+  <div><dt>How sure I am</dt><dd>{sure}</dd></div>
+  <div><dt>I’m wrong if</dt><dd>{wrong}</dd></div>
+</dl>

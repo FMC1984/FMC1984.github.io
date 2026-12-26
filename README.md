@@ -63,12 +63,14 @@ Then open <http://localhost:4321>.
     ├── components/                reusable pieces (see below)
     ├── layouts/
     │   ├── BaseLayout.astro        every page
-    │   └── CaseStudyLayout.astro   every case study
+    │   ├── CaseStudyLayout.astro   every case study
+    │   └── PostLayout.astro        every blog post
     ├── data/
     │   ├── art.ts                  every drawing and background shape (SVG)
     │   ├── apps.ts                 apps and tools, problem first
     │   ├── site.ts                 name, contact, nav, specialties, tools
     │   ├── projects.ts             case-study metadata
+    │   ├── posts.ts                blog post titles, dates and summaries
     │   └── experience.ts           roles and expertise areas
     ├── lib/
     │   ├── paths.ts                base-aware URL helper
@@ -278,6 +280,18 @@ automatically.
 Keep the section order consistent across case studies — Overview, Challenge, My
 role, Approach, Execution, Outcome, Why it matters — so the set reads as one
 body of work. Also create `public/images/projects/<slug>/` for its screenshots.
+
+---
+
+### Adding a blog post
+
+1. Add an entry to the top of the list in `src/data/posts.ts`.
+2. Copy `src/pages/blog/ai-search-predictions-2027.astro`, rename it to the new
+   slug, change the `getPost('...')` line, and write the sections. Each `id` in
+   the `sections` list must match a section's `id`.
+
+The blog page, sitemap and structured data update by themselves. Link every
+fact to its original source, and set `updated` when you change a post.
 
 ---
 

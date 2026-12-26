@@ -1,0 +1,87 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Art from '../components/Art.astro';
+import CTA from '../components/CTA.astro';
+import { site } from '../data/site';
+import { longDate, type Post, type Source } from '../data/posts';
+import { url, absolute } from '../lib/paths';
+import { breadcrumbSchema, postSchema } from '../lib/schema';
+
+interface Props {
+  post: Post;
+  /** In-page contents: must match the `id`s of the <h2>s in the slot content. */
+  sections: { id: string; label: string }[];
+  /** Listed in the structured data. Show the same list on the page. */
+  sources?: Source[];
+}
+
+const { post, sections, sources = [] } = Astro.props;
+const path = `/blog/${post.slug}/`;
+const origin = Astro.site ? Astro.site.origin.replace(/\/$/, '') : site.origin;
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', item: absolute('/', Astro.site) },
+    { name: 'Blog', item: absolute('/blog/', Astro.site) },
+    { name: post.title },
+  ]),
+  postSchema(origin, absolute(path, Astro.site), post, sources),
+];
+---
+
+<BaseLayout
+  title={post.seoTitle}
+  description={post.metaDescription}
+  path={path}
+  ogType="article"
+  publishedTime={post.published}
+  schemas={schemas}
+>
+  <article>
+    <div class="container">
+      <Breadcrumbs crumbs={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog/' }, { name: post.title }]} />
+      <header class="cs-header post-header">
+        <div>
+          <h1>{post.title}</h1>
+          <p class="lead">{post.summary}</p>
+          <p class="st">
+            By <a href={url('/about/')}>Tina Williamson</a>,{' '}<time datetime={post.published}>{longDate(post.published)}</time>
+            {post.updated && <>. Updated <time datetime={post.updated}>{longDate(post.updated)}</time></>}
+          </p>
+        </div>
+        <Art name={post.art} />
+      </header>
+    </div>
+
+    <div class="container cs-body post-body">
+      <div class="cs-body__grid">
+        <div class="prose">
+          <details class="more toc-small">
+            <summary>On this page</summary>
+            <ul>
+              {sections.map((x) => <li><a href={`#${x.id}`}>{x.label}</a></li>)}
+            </ul>
+          </details>
+          <slot />
+        </div>
+
+        <aside class="cs-toc" aria-label="About this article">
+          <div>
+            <nav aria-labelledby="toc-heading">
+              <h2 id="toc-heading">On this page</h2>
+              <ol>
+                {sections.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}
+              </ol>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  <CTA
+    body="Think I got one wrong? Tell me which. I like a good argument about search."
+    links={[{ href: '/contact/', label: 'Get in touch' }, { href: '/work/', label: 'See my work' }]}
+  />
+</BaseLayout>

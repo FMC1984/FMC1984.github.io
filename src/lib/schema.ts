@@ -7,6 +7,7 @@
  */
 import { site, specialties } from '../data/site';
 import type { Project } from '../data/projects';
+import type { Post, Source } from '../data/posts';
 
 /** Stable @id values let AI systems and search engines connect the nodes. */
 export const ids = {
@@ -115,6 +116,48 @@ export function caseStudySchema(origin: string, pageUrl: string, project: Projec
     about: project.tags,
     keywords: project.tags.join(', '),
     genre: 'Case study',
+  };
+}
+
+export function postSchema(origin: string, pageUrl: string, post: Post, sources: Source[] = []) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${pageUrl}#article`,
+    headline: post.title,
+    description: post.metaDescription,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    inLanguage: 'en-US',
+    datePublished: post.published,
+    dateModified: post.updated ?? post.published,
+    author: { '@id': ids.person(origin), '@type': 'Person', name: site.name, url: `${origin}/about/` },
+    publisher: { '@id': ids.person(origin) },
+    isPartOf: { '@id': `${origin}/blog/#blog` },
+    keywords: post.topics.join(', '),
+    ...(sources.length && {
+      citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url, publisher: s.by })),
+    }),
+  };
+}
+
+export function blogSchema(origin: string, pageUrl: string, posts: Post[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${pageUrl}#blog`,
+    url: pageUrl,
+    name: `${site.name}: blog`,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': ids.website(origin) },
+    author: { '@id': ids.person(origin) },
+    blogPost: posts.map((p) => ({
+      '@type': 'BlogPosting',
+      '@id': `${origin}/blog/${p.slug}/#article`,
+      headline: p.title,
+      url: `${origin}/blog/${p.slug}/`,
+      datePublished: p.published,
+    })),
   };
 }
 

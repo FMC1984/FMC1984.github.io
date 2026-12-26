@@ -309,6 +309,80 @@ main > .phero + .section, main > .section--tight { padding: 56px 0 72px; }
 .toc-small { display: none; }
 .toc-small a { display: block; padding: 10px 0; }
 
+/* blog */
+.post-header .st a { color: inherit; }
+.post-body { padding-top: 20px; }
+.prose ol { margin: 0 0 18px; padding-left: 1.5em; }
+.prose ol li { margin-bottom: 9px; }
+.prose ol li::marker { color: var(--c-ink); font-weight: 700; }
+.bet { display: grid; gap: 14px; margin: 26px 0 30px; }
+.bet dt { font: 700 14px/1.5 var(--f-mono); letter-spacing: -.02em; color: var(--c-ink); }
+.bet dd { margin: 0; }
+.bet div:first-child dd { color: var(--c-ink); font-weight: 700; }
+
+.srcs { font-size: 15.5px; }
+.srcs a { overflow-wrap: anywhere; }
+
+/* article graphics */
+.fig { margin: 28px 0 32px; }
+.fig figcaption { font-size: 15px; line-height: 1.5; color: var(--c-muted); margin-top: 10px; }
+.fig figcaption a { color: inherit; }
+.fig__b { border-radius: 12px; padding: 26px 28px 30px; color: var(--c-ink); }
+.fig__b--grey { background: #ececea; }
+.fig__b--gold { background: var(--c-gold); }
+.fig__b--ink { background: var(--c-ink); color: #fff; }
+.fig__b--line { border: 4px solid var(--c-ink); padding: 22px 24px 26px; }
+.fig__t { font: 700 18px/1.35 var(--f-mono); letter-spacing: -.03em; margin: 0 0 22px; }
+.fig ul, .fig ol { list-style: none; margin: 0; padding: 0; }
+.prose .fig li { margin: 0; }
+.fig b { color: inherit; }
+.bars { display: grid; gap: 18px; }
+.bars li { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: baseline; }
+.bars b { font: 700 20px/1.2 var(--f-mono); letter-spacing: -.03em; }
+.bars li > i { grid-column: 1 / -1; display: block; height: 22px; border-radius: 4px; background: var(--c-sand); }
+.bars i i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: #a3a39f; transform-origin: left; }
+.bars i i.on { background: var(--c-gold); box-shadow: inset 0 0 0 2px var(--c-ink); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.steps li { font-size: 15.5px; line-height: 1.4; position: relative; }
+.steps svg { width: 56px; height: 56px; padding: 11px; border-radius: 50%; background: var(--c-ink); color: var(--c-gold); position: relative; }
+.steps:not(.steps--big) li:not(:last-child)::before { content: ''; position: absolute; left: 56px; right: -20px; top: 26px; height: 4px; background: var(--c-ink); }
+.steps b { display: block; font: 700 16px/1.4 var(--f-mono); letter-spacing: -.03em; margin: 12px 0 2px; }
+.steps--big svg { width: 100px; height: 100px; padding: 0; border-radius: 0; background: none; }
+.tries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.tries > li { background: #fff; color: var(--c-ink); border-radius: 8px; padding: 14px; }
+.tries__n { font: 700 14px/1.5 var(--f-mono); letter-spacing: -.02em; }
+.tries ol { counter-reset: n; margin-top: 8px !important; display: grid; gap: 6px; }
+.tries ol li { counter-increment: n; background: var(--c-sand); border-radius: 5px; padding: 6px 10px; font-size: 15px; }
+.tries ol li::before { content: counter(n) '. '; }
+.tries .on { background: var(--c-gold); font-weight: 700; }
+.screen { background: #fff; border: 4px solid var(--c-ink); border-radius: 12px; padding: 18px; display: grid; gap: 12px; }
+.screen p { margin: 0; }
+.screen__q { display: flex; align-items: center; gap: 10px; border: 2px solid var(--c-ink); border-radius: 24px; padding: 9px 16px; font-size: 16px; }
+.screen__q svg { width: 20px; flex: none; }
+.screen__r { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center; background: var(--c-sand); border-radius: 8px; padding: 12px 16px; font-size: 16px; }
+.screen__r b { display: block; font: 700 14px/1.6 var(--f-mono); letter-spacing: -.02em; }
+.screen .mk { font-weight: 700; }
+.who { background: var(--c-ink); color: #fff; border-radius: 6px; padding: 5px 11px; font: 700 14px/1.5 var(--f-mono); letter-spacing: -.02em; justify-self: start; }
+.nest { display: grid; grid-template-columns: 230px 1fr; gap: 34px; align-items: center; font-size: 16px; }
+.nest b { font: 700 16px/1.4 var(--f-mono); letter-spacing: -.03em; }
+.nest ul { list-style: disc; padding-left: 1.2em; margin: 4px 0 14px; }
+.nest ul:last-child { margin-bottom: 0; }
+@media (max-width: 560px) {
+  .fig__b, .fig__b--line { padding: 20px 18px 22px; }
+  .steps { grid-template-columns: 1fr; gap: 22px; }
+  .steps li { display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; }
+  .steps svg { grid-row: 1 / 3; }
+  .steps b { margin: 4px 0 0; align-self: end; }
+  .steps:not(.steps--big) li:not(:last-child)::before { left: 26px; right: auto; top: 56px; bottom: -22px; width: 4px; height: auto; }
+  .steps--big li { grid-template-columns: 72px 1fr; }
+  .steps--big svg { width: 72px; height: 72px; }
+  .tries { grid-template-columns: 1fr; }
+  .screen { padding: 14px; }
+  .screen__r { grid-template-columns: 1fr; }
+  .nest { grid-template-columns: 1fr; gap: 20px; }
+  .nest svg { max-width: 210px; }
+}
+
 .flowdiagram { list-style: none; margin: 28px 0; padding: 0; }
 .flowdiagram li { position: relative; margin: 0; padding: 0 0 26px 44px; }
 .flowdiagram li::before { content: ''; position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--c-gold); }
@@ -387,6 +461,7 @@ main > .phero + .section, main > .section--tight { padding: 56px 0 72px; }
   .logo { font-size: 19px; }
   .top .btn { padding: 0 16px; }
   .top nav { font-size: 14px; }
+  .top nav a:first-child { display: none; } /* the name already links home */
   .row .btn, .btn-row .btn { padding: 0 14px; font-size: 14px; }
   .do ul.c { grid-template-columns: 1fr; gap: 12px; }
   .c li:nth-child(even) { transform: none; }
@@ -447,3 +522,4 @@ main > .phero + .section, main > .section--tight { padding: 56px 0 72px; }
 .anim .do .c li{opacity:0;translate:0 44px;scale:.94;transition:opacity .35s ease-out,translate .6s cubic-bezier(.2,1.25,.4,1),scale .6s cubic-bezier(.2,1.25,.4,1)}.anim .do .c li.in{opacity:1;translate:none;scale:none}
 .anim .do .c .ic{scale:0;transition:scale .5s cubic-bezier(.2,1.7,.4,1) .2s}.anim .do .c li.in .ic{scale:1}
 .play .click{animation:click .9s cubic-bezier(.3,.8,.3,1) both}@keyframes click{from{transform:translate(24px,24px)}55%{transform:none}72%{transform:translate(-4px,-4px)}}
+.anim .bars.see i i{transform:scaleX(0)}.anim .bars.see.in i i{transform:none;transition:transform .9s cubic-bezier(.3,.8,.3,1) .15s}

@@ -1,0 +1,13 @@
+---
+/** A figure in an article. `tone` sets the background: yellow, grey, black or white. */
+interface Props { tone?: 'gold' | 'grey' | 'ink' | 'line'; title: string }
+const { tone = 'grey', title } = Astro.props;
+---
+
+<figure class="fig">
+  <div class={`fig__b fig__b--${tone}`}>
+    <p class="fig__t">{title}</p>
+    <slot />
+  </div>
+  <figcaption><slot name="caption" /></figcaption>
+</figure>

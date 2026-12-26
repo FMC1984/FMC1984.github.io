@@ -16,6 +16,7 @@ for(let i=0;i<L.length;i++){L[i].classList.add('on');await wait(i===2?170:85+(i*
 hero.classList.add('ready')})();
 const once=(els,cls,th)=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add(cls);o.unobserve(e.target)}}),{threshold:th});els.forEach(e=>o.observe(e))};
 const parts=$('.hi,.quick,.talk');parts.forEach(e=>e.classList.add('see'));once(parts,'in',.25);
+const bars=$('.bars');bars.forEach(e=>e.classList.add('see'));once(bars,'in',.4);
 once($('.solved li'),'in',.7);
 let turn=Promise.resolve();const cards=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cards.unobserve(e.target);turn=turn.then(()=>{e.target.classList.add('in');return wait(420)})}),{threshold:.3});$('.do .c li').forEach(e=>cards.observe(e));
 const pics=$('.pic');once(pics,'play',.6);

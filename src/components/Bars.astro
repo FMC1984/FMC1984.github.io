@@ -1,0 +1,14 @@
+---
+/** Horizontal bars from 0 to 100%. Every bar carries its own label and number. */
+interface Props { rows: { label: string; value: number; main?: boolean }[] }
+const { rows } = Astro.props;
+---
+
+<ul class="bars">
+  {rows.map((r) => (
+    <li>
+      <span>{r.label}</span><b>{r.value}%</b>
+      <i aria-hidden="true"><i class={r.main ? 'on' : undefined} style={`width:${r.value}%`} /></i>
+    </li>
+  ))}
+</ul>

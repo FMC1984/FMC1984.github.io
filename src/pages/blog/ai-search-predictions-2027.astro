@@ -1,0 +1,339 @@
+---
+import PostLayout from '../../layouts/PostLayout.astro';
+import Bet from '../../components/Bet.astro';
+import Fig from '../../components/Fig.astro';
+import Bars from '../../components/Bars.astro';
+import { getPost, type Source } from '../../data/posts';
+import { url } from '../../lib/paths';
+
+const post = getPost('ai-search-predictions-2027');
+
+const sections = [
+  { id: 'short-version', label: 'The short version' },
+  { id: 'reporting', label: '1. AI gets its own line' },
+  { id: 'clicks', label: '2. Clicks keep shrinking' },
+  { id: 'rankings', label: '3. AI rankings go away' },
+  { id: 'ads', label: '4. Paid and organic team up' },
+  { id: 'buying', label: '5. Big decisions stay with you' },
+  { id: 'aeo', label: '6. AEO folds into SEO' },
+  { id: 'january', label: 'What to do in January' },
+  { id: 'watching', label: 'What could change my mind' },
+  { id: 'sources', label: 'Sources' },
+];
+
+/* Made-up example: Brand A is always there, never in the same place. */
+const tries = [['A', 'B', 'C'], ['C', 'D', 'A'], ['B', 'A', 'E']];
+
+/* One record per source: used by the links in the text, the list at the end
+   and the structured data. */
+const G = 'https://developers.google.com/search';
+const list = {
+  gscJune: { by: 'Google Search Central', title: 'Introducing Search Generative AI performance reports in Search Console', date: 'June 3, 2026', group: 1, url: `${G}/blog/2026/06/gen-ai-performance-reports` },
+  gscHelp: { by: 'Google Search Console Help', title: 'Generative AI performance report (Search)', group: 1, url: 'https://support.google.com/webmasters/answer/16984139' },
+  gscDec: { by: 'Google Search Central', title: 'Deeper insights into your Search generative AI and property group performance in Search Console', date: 'December 1, 2026', group: 1, url: `${G}/blog/2026/12/search-generative-ai-insights` },
+  gscApi: { by: 'Google Search Central', title: 'Generative AI performance data and platform properties in the Search Console API', date: 'December 9, 2026', group: 1, url: `${G}/blog/2026/12/search-console-api-ai-platforms` },
+  zero: { by: 'SparkToro', title: 'In 2026, Less than One Third of Google Searches Still Send a Click', date: 'June 8, 2026', group: 2, url: 'https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/' },
+  sejApril: { by: 'Search Engine Journal', title: 'Study Confirms Google AI Overviews Cut Organic Clicks 38%', date: 'April 27, 2026', group: 2, url: 'https://www.searchenginejournal.com/ai-overviews-cut-organic-clicks-38-field-study-finds/573145/' },
+  sej: { by: 'Search Engine Journal', title: 'Google AI Overviews Study Finds Lost Clicks Weren’t Lower Quality', date: 'July 1, 2026', group: 2, url: 'https://www.searchenginejournal.com/google-ai-overviews-study-finds-lost-clicks-werent-lower-quality/581298/' },
+  survey: { by: 'Previsible', title: 'Where AI Search Is Heading: 2027 Predictions', date: 'survey run November 9 to December 11, 2026', group: 2, also: 6, url: 'https://previsible.com/2027-predictions-survey-results/' },
+  lists: { by: 'SparkToro', title: 'AIs are highly inconsistent when recommending brands or products', date: 'January 27, 2026', group: 3, url: 'https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/' },
+  adsHelp: { by: 'Google Ads Help', title: 'About ads in AI-powered experiences in Google Search', group: 4, url: 'https://support.google.com/google-ads/answer/18826097' },
+  adsGlobal: { by: 'Google', title: 'Ads in AI Mode expand to 10 new countries', date: 'October 28, 2026', group: 4, url: 'https://blog.google/products/ads-commerce/ads-in-ai-mode-global/' },
+  gptAds: { by: 'OpenAI', title: 'New ways to buy ChatGPT ads', date: 'May 5, 2026', group: 4, url: 'https://openai.com/index/new-ways-to-buy-chatgpt-ads/' },
+  ucp: { by: 'Google', title: 'New tech and tools for retailers to succeed in an agentic shopping era', date: 'January 11, 2026', group: 5, url: 'https://blog.google/products/ads-commerce/agentic-commerce-ai-tools-protocol-retailers-platforms/' },
+  ucpDec: { by: 'Google', title: 'UCP checkout expands across Google and more platforms', date: 'December 10, 2026', group: 5, url: 'https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/' },
+  gptShop: { by: 'OpenAI', title: 'Powering Product Discovery in ChatGPT', date: 'March 24, 2026', group: 5, url: 'https://openai.com/index/powering-product-discovery-in-chatgpt/' },
+  wallet: { by: 'OpenAI', title: 'ChatGPT release notes, “Introducing ChatGPT Wallet”', date: 'November 13, 2026', group: 5, url: 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes' },
+  shopify: { by: 'Shopify', title: 'Manage agentic checkout for ChatGPT', date: 'November 23, 2026', group: 5, url: 'https://changelog.shopify.com/posts/manage-whether-ai-agents-can-buy-your-products-for-shoppers-through-chatgpt' },
+  guide: { by: 'Google Search Central', title: 'Google’s Guide to Optimizing for Generative AI Features on Google Search', group: 6, url: `${G}/docs/fundamentals/ai-optimization-guide` },
+  cma: { by: 'UK Competition and Markets Authority', title: 'CMA secures fairer deal for publishers and improves Google search services in UK', date: 'June 3, 2026', group: 7, url: 'https://www.gov.uk/government/news/cma-secures-fairer-deal-for-publishers-and-improves-google-search-services-in-uk' },
+} satisfies Record<string, Source>;
+const src = Object.fromEntries(Object.entries(list).map(([k, v]) => [k, v.url])) as Record<keyof typeof list, string>;
+const sources: Source[] = Object.values(list);
+const groups = ['', 'AI gets its own line', 'Clicks keep shrinking', 'AI rankings go away', 'Paid and organic', 'Buying', 'AEO and SEO', 'What could change my mind'];
+---
+
+<PostLayout post={post} sections={sections} sources={sources}>
+  <section class="cs-section" id="short-version">
+    <h2>The short version</h2>
+    <p>
+      Search predictions are easy to make and easy to forget. So I wrote down how sure I am of each one
+      and what would prove me wrong. Facts are linked where I use them and listed at the end. The
+      predictions themselves are my opinion.
+    </p>
+    <ol>
+      <li>AI search gets its own line in the monthly report.</li>
+      <li>Clicks keep shrinking, so traffic stops being the main goal.</li>
+      <li>“We rank number one in ChatGPT” reports go away.</li>
+      <li>Paid and organic search have to share a plan.</li>
+      <li>AI does the shopping around, but bigger decisions still happen with you.</li>
+      <li>AEO and GEO fold back into SEO.</li>
+    </ol>
+  </section>
+
+  <section class="cs-section" id="reporting">
+    <h2>1. AI search gets its own line in the monthly report</h2>
+    <p>
+      Until this year, clicks from Google’s AI answers were mixed into your overall search numbers with no
+      report of their own. In June Google announced <a href={src.gscJune}>a separate Search Console report for its AI features</a>. That
+      report only counted how often you appeared, and only some sites had it. <a href={src.gscHelp}>By
+      August 31 every site did</a>, and on December 1 Google <a href={src.gscDec}>added clicks and
+      click-through rate</a>.
+    </p>
+    <p>
+      There are still gaps. The report <a href={src.gscApi}>leaves out individual searches and average
+      position</a>, and if you pull the numbers into your own tools, they only go back to May 18, 2026.
+      It’s enough to start with, though, and “we can’t measure that” is no longer a good answer for Google.
+    </p>
+    <Fig title="What Search Console tells you about AI">
+      <ol class="steps">
+        <li>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20q14-20 28 0q-14 20-28 0Z" /><circle cx="20" cy="20" r="4.5" /></g></svg>
+          <b>June 3</b><span>How often you appear</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10L31 20L22.5 22.5L19 31Z" /><path d="M8 5l1.5 3M4 11l3 1" /></g></svg>
+          <b>December 1</b><span>Clicks and click-through rate</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6V25M12 17l8 8l8-8M7 27V34H33V27" /></g></svg>
+          <b>December 9</b><span>The same numbers in your own reports</span>
+        </li>
+      </ol>
+      <Fragment slot="caption">What Google added in 2026, by the date it announced each one. Sources: Google (<a href={src.gscJune}>June 3</a>, <a href={src.gscDec}>December 1</a>, <a href={src.gscApi}>December 9</a>).</Fragment>
+    </Fig>
+    <Bet
+      bet="By the end of 2027, a search report with AI traffic buried inside one organic number will look out of date."
+      sure="Very. The data is already there."
+      wrong="most monthly reports still lump it all together a year from now."
+    />
+  </section>
+
+  <section class="cs-section" id="clicks">
+    <h2>2. Clicks keep shrinking, so traffic stops being the main goal</h2>
+    <p>
+      SparkToro estimates that <a href={src.zero}>68% of US Google searches ended without a click</a> in
+      the first four months of 2026, up from 60% in 2024. The two years came from different groups of
+      people, so I trust the direction more than the exact gap.
+    </p>
+    <Fig tone="line" title="US Google searches that end without a click">
+      <Bars rows={[{ label: '2024', value: 60 }, { label: 'January to April 2026', value: 68, main: true }]} />
+      <Fragment slot="caption">Source: <a href={src.zero}>SparkToro</a>. The 2024 and 2026 figures come from different data providers.</Fragment>
+    </Fig>
+    <p>
+      The better evidence is an experiment. Researchers <a href={src.sejApril}>gave 1,065 people in the US
+      a browser extension</a> that hid AI Overviews for some of them and not for others. On searches that
+      bring up an AI Overview, <a href={src.sej}>seeing one cut regular clicks by about 40%</a>.
+    </p>
+    <p>
+      Two details matter. The lost clicks looked just as good as the ones that stayed, going
+      by time on site and how fast people left, so it’s hard to
+      argue that AI only takes the visits you didn’t want. And the drop came mostly from people
+      looking for information. Searches where someone was ready to buy showed no clear change, though that group was
+      smaller. The study covered desktop Chrome only, and it’s a draft that hasn’t been peer reviewed.
+    </p>
+    <p>
+      People in search are already adjusting. <a href={src.survey}>Previsible, an agency that sells AI search work, asked 121 of them</a> how
+      they’ll measure success in AI search in 2027. 72% picked AI citations and brand mentions, and 36%
+      picked organic traffic. It’s a small group, and almost half work at agencies or as consultants.
+    </p>
+    <Fig tone="line" title="How search people will measure AI search success in 2027">
+      <Bars rows={[{ label: 'AI citations and brand mentions', value: 72, main: true }, { label: 'Organic traffic', value: 36 }]} />
+      <Fragment slot="caption">Source: <a href={src.survey}>Previsible</a>, 121 people surveyed in November and December 2026. They could pick up to three answers.</Fragment>
+    </Fig>
+    <Bet
+      bet="More search teams get judged on leads, calls and sales, and fewer on visits."
+      sure="Very sure about clicks on information searches. Fairly sure that goals will catch up within a year."
+      wrong="organic traffic is still the headline goal in most search plans for 2028."
+    />
+  </section>
+
+  <section class="cs-section" id="rankings">
+    <h2>3. “We rank number one in ChatGPT” reports go away</h2>
+    <p>
+      Ask an AI for the best anything, then ask again. You’ll probably get a different list. SparkToro had
+      600 volunteers run 12 prompts through ChatGPT, Claude and Google’s AI, 2,961 times in all. The chance
+      of ChatGPT or Google’s AI giving <a href={src.lists}>the same list twice was under 1 in 100</a>.
+    </p>
+    <p>
+      So one screenshot of your brand in first place means very little. Rand Fishkin, who ran the study,
+      says a reasonable measure is how often you show up across dozens to hundreds of prompts, each run
+      many times. I agree. I’d add two more: whether the facts about you are right, and which sources the
+      answer used.
+    </p>
+    <p>
+      Some of us have a stake in this. Fishkin’s research partner works for a company in the AI tracking
+      business, which the study says up front, and I
+      built <a href={url('/work/ai-visibility-platform/')}>an AI visibility tool</a> myself.
+    </p>
+    <Fig tone="ink" title="Same question, asked three times">
+      <ul class="tries">
+        {tries.map((t, i) => (
+          <li>
+            <span class="tries__n">Try {i + 1}</span>
+            <ol>{t.map((b) => <li class={b === 'A' ? 'on' : undefined}>Brand {b}</li>)}</ol>
+          </li>
+        ))}
+      </ul>
+      <Fragment slot="caption">A made-up example. “We’re number one” is true once. “We show up every time” is true all three times.</Fragment>
+    </Fig>
+    <Bet
+      bet="Ranking positions drop out of serious AI reports. How often you appear, and whether it’s accurate, take their place."
+      sure="Fairly. Rankings are easy to sell, so they won’t go quietly."
+      wrong="AI answers settle down and the same question starts giving the same list."
+    />
+  </section>
+
+  <section class="cs-section" id="ads">
+    <h2>4. Paid and organic search have to share a plan</h2>
+    <p>
+      Ads are moving into the answers. Google now lets <a href={src.adsHelp}>exact and phrase match
+      keywords</a> show ads in AI Overviews and AI Mode when someone is clearly looking to buy. In October
+      it <a href={src.adsGlobal}>brought ads in AI Mode to 10 more countries</a>. OpenAI started
+      testing <a href={src.gptAds}>a self-serve ad manager for ChatGPT</a> in May, with pay-per-click
+      pricing and conversion tracking.
+    </p>
+    <p>
+      So your ad, a competitor’s ad and an AI summary of both of you could land on one screen. If the ad
+      says one price and the summary says another, the customer may spot it before either team does.
+    </p>
+    <Fig tone="gold" title="One screen, two teams, two prices">
+      <div class="screen">
+        <p class="screen__q">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 15.5L21 21M17 10a7 7 0 1 1-14 0a7 7 0 0 1 14 0Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
+          best cleaning service near me
+        </p>
+        <div class="screen__r"><p><b>AI answer</b>Your business is a popular choice. Prices start at <span class="mk">$95</span>.</p><span class="who">Organic team</span></div>
+        <div class="screen__r"><p><b>Sponsored</b>Your business. Book today from <span class="mk">$120</span>.</p><span class="who">Paid team</span></div>
+      </div>
+      <Fragment slot="caption">A made-up example. The customer sees both prices, and neither team sees the other’s.</Fragment>
+    </Fig>
+    <Bet
+      bet="The teams that do well plan paid and organic together, starting with the searches closest to a sale."
+      sure="Fairly. The ads are real, but company org charts move slowly."
+      wrong="ads in AI answers are still a small test budget at the end of the year."
+    />
+  </section>
+
+  <section class="cs-section" id="buying">
+    <h2>5. AI does the shopping around, but bigger decisions still happen with you</h2>
+    <p>
+      Buying inside an AI is getting real. In January, Google launched <a href={src.ucp}>a shared checkout
+      standard</a> built with Shopify, Etsy, Wayfair, Target and Walmart, and in December it <a href={src.ucpDec}>took
+      that checkout to YouTube ads</a>. OpenAI had a bumpier year. In March it said its first checkout{' '}
+      <a href={src.gptShop}>wasn’t flexible enough</a> and let stores use their own. In November it came
+      back with <a href={src.wallet}>ChatGPT Wallet</a>, which lets its assistant pay once you
+      approve. For now that’s only some paying users in the US.
+      Ten days later, Shopify <a href={src.shopify}>turned on ChatGPT checkout by default</a> for eligible stores.
+    </p>
+    <p>
+      So for simple products, I expect more sales to happen without a visit to your site. Anything
+      with a tour, an application or an appointment is different. I think people will use AI to narrow the
+      list, then come to you ready to decide. Your prices, hours, availability and forms need to be right
+      when they get there.
+    </p>
+    <Fig tone="gold" title="How a bigger decision gets made">
+      <ol class="steps steps--big">
+        <li>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="14" cy="14" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="32" cy="14" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="50" cy="14" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="68" cy="14" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="86" cy="14" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="14" cy="32" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="32" cy="32" r="6" fill="#161616" stroke="#161616" stroke-width="2.5" /><circle cx="50" cy="32" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="68" cy="32" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="86" cy="32" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="14" cy="50" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="32" cy="50" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="50" cy="50" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="68" cy="50" r="6" fill="#161616" stroke="#161616" stroke-width="2.5" /><circle cx="86" cy="50" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="14" cy="68" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="32" cy="68" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="50" cy="68" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="68" cy="68" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="86" cy="68" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="14" cy="86" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="32" cy="86" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="50" cy="86" r="6" fill="#161616" stroke="#161616" stroke-width="2.5" /><circle cx="68" cy="86" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /><circle cx="86" cy="86" r="6" fill="#fff" stroke="#161616" stroke-width="2.5" /></svg>
+          <b>Lots of options</b><span>The customer asks an AI for help</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 14H86a8 8 0 0 1 8 8V66a8 8 0 0 1-8 8H46L28 92V74H14a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8Z" fill="#161616" /><g fill="#fff"><circle cx="28" cy="44" r="8" /><circle cx="50" cy="44" r="8" /><circle cx="72" cy="44" r="8" /></g></svg>
+          <b>A shortlist</b><span>The AI narrows it to a few</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="14" width="88" height="72" rx="8" fill="#fff" stroke="#161616" stroke-width="5" /><path d="M6 32V22a8 8 0 0 1 8-8H86a8 8 0 0 1 8 8V32Z" fill="#161616" /><path d="M34 58l11 11l21-23" fill="none" stroke="#161616" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <b>Your website</b><span>They tour, apply or book</span>
+        </li>
+      </ol>
+      <Fragment slot="caption">How I expect it to work for tours, applications and appointments. The first two steps can happen without a visit.</Fragment>
+    </Fig>
+    <Bet
+      bet="For bigger decisions, AI shapes the shortlist and your website or your team still closes. For simple products, that starts to change."
+      sure="Less sure. OpenAI already uses booking a hotel as an example of what Wallet can do."
+      wrong="people routinely book tours and send applications through an AI assistant by next December."
+    />
+  </section>
+
+  <section class="cs-section" id="aeo">
+    <h2>6. AEO and GEO fold back into SEO</h2>
+    <p>
+      AEO (answer engine optimization) and GEO (generative engine optimization) are about being the answer
+      an AI gives. Google’s own guide says that work is <a href={src.guide}>“still SEO.”</a> It also
+      says Google Search ignores llms.txt files, and that you don’t need to break your pages into tiny
+      pieces. Google can only speak for Google, so I wouldn’t assume the same is true of ChatGPT or
+      Perplexity.
+    </p>
+    <p>
+      In my view, the day-to-day work has mostly stayed the same. You need pages machines can read, facts
+      that match everywhere, and clear answers to real questions. What’s new is the measuring, and how
+      much a wrong fact can cost you. In <a href={src.survey}>the Previsible survey</a>, 56% expect the SEO
+      team to own AI visibility at most companies.
+    </p>
+    <Fig title="One job, with a few new parts">
+      <div class="nest">
+        <svg viewBox="0 0 300 300" role="img" aria-label="A large circle labeled SEO with two smaller circles inside it, labeled AEO and GEO">
+          <circle cx="150" cy="150" r="144" fill="#161616" />
+          <circle cx="92" cy="186" r="56" fill="#ffc02e" /><circle cx="208" cy="186" r="56" fill="#fff" />
+          <g font-family="IBM Plex Mono, monospace" font-weight="700" text-anchor="middle" letter-spacing="-1.5">
+            <text x="150" y="96" font-size="58" fill="#fff">SEO</text>
+            <text x="92" y="197" font-size="33" fill="#161616">AEO</text><text x="208" y="197" font-size="33" fill="#161616">GEO</text>
+          </g>
+        </svg>
+        <div>
+          <b>Same as before</b>
+          <ul><li>Pages machines can read</li><li>Facts that match everywhere</li><li>Clear answers to real questions</li></ul>
+          <b>New</b>
+          <ul><li>Measuring what AI says about you</li><li>Fixing wrong facts faster</li></ul>
+        </div>
+      </div>
+      <Fragment slot="caption">How I think about the three terms.</Fragment>
+    </Fig>
+    <Bet
+      bet="AEO becomes a normal part of a senior SEO’s job, not a separate department."
+      sure="Fairly. The names may stick around longer than the split does."
+      wrong="companies build AEO teams that work apart from search."
+    />
+  </section>
+
+  <section class="cs-section" id="january">
+    <h2>What to do in January</h2>
+    <ol>
+      <li><strong>Save a baseline.</strong> Save your AI numbers from Search Console now, so you have something to compare against in the summer.</li>
+      <li><strong>Pick 15 to 20 questions your customers really ask.</strong> Run each one several times in ChatGPT, Gemini and Perplexity. Write down how often you appear and what they get wrong. Treat it as a rough check: Fishkin suggests <a href={src.lists}>at least 60 to 100 runs</a> before you trust a list.</li>
+      <li><strong>Fix the wrong facts.</strong> Start with your own site, then your Google Business Profile, then the big listings.</li>
+      <li><strong>Put leads next to traffic.</strong> If visits drop and leads hold steady, you want your boss to see both.</li>
+      <li><strong>Meet with whoever runs your ads.</strong> Compare your lists of searches that lead to sales.</li>
+    </ol>
+  </section>
+
+  <section class="cs-section" id="watching">
+    <h2>What could change my mind</h2>
+    <p>
+      I’m watching the UK. In June its competition regulator said Google must <a href={src.cma}>let
+      publishers opt out of its AI features</a>, and gave it nine months to make all the changes. That puts
+      the deadline around March 2027. If a lot of big sites leave, the answers will have to lean on
+      someone else, and that could move several of these.
+    </p>
+    <p>
+      I’m not predicting that SEO dies. Google’s own guide still calls this work SEO.
+    </p>
+    <p class="st">These are my own views, not my employer’s.</p>
+  </section>
+
+  <section class="cs-section" id="sources">
+    <h2>Sources</h2>
+    <p>Last checked December 26, 2026. Help pages don’t show a date, so those have none.</p>
+    {groups.map((g, n) => n > 0 && (
+      <>
+        <h3>{n < 7 ? `${n}. ${g}` : g}</h3>
+        <ul class="srcs">
+          {sources.filter((x) => x.group === n || x.also === n).map((x) => (
+            <li>{x.by}, <a href={x.url}>{x.title}</a>{x.date && `, ${x.date}`}.{x.by === 'Search Engine Journal' && ' News coverage of a working paper by Saharsh Agarwal and Ananya Sen.'}</li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </section>
+</PostLayout>

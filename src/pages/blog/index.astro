@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Hero from '../../components/Hero.astro';
+import Art from '../../components/Art.astro';
+import CTA from '../../components/CTA.astro';
+import { site } from '../../data/site';
+import { posts, longDate } from '../../data/posts';
+import { url, absolute } from '../../lib/paths';
+import { breadcrumbSchema, blogSchema } from '../../lib/schema';
+
+const path = '/blog/';
+const origin = Astro.site ? Astro.site.origin.replace(/\/$/, '') : site.origin;
+
+const schemas = [
+  blogSchema(origin, absolute(path, Astro.site), posts),
+  breadcrumbSchema([{ name: 'Home', item: absolute('/', Astro.site) }, { name: 'Blog' }]),
+];
+---
+
+<BaseLayout
+  title="Blog: SEO, AEO and AI Search"
+  description="Plain-language articles on SEO, AEO and AI search by Tina Williamson: what is changing, what the evidence says and what to do about it."
+  path={path}
+  schemas={schemas}
+>
+  <div class="container">
+    <Breadcrumbs crumbs={[{ name: 'Home', href: '/' }, { name: 'Blog' }]} />
+  </div>
+
+  <Hero
+    art="blog"
+    lead="What’s changing in SEO, AEO and AI search, what the evidence says, and what I’d do about it."
+  >
+    <Fragment slot="title">Search is changing. <span class="mk">Here’s what I make of it.</span></Fragment>
+  </Hero>
+
+  <section class="section section--tight" aria-labelledby="articles">
+    <div class="container">
+      <h2 class="sr-only" id="articles">Articles</h2>
+      <ul class="cases">
+        {posts.map((p) => (
+          <li class="case tile">
+            <Art name={p.art} />
+            <div>
+              <h3><a href={url(`/blog/${p.slug}/`)}>{p.title}</a></h3>
+              <p>{p.summary}</p>
+              <p class="st"><time datetime={p.published}>{longDate(p.published)}</time></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CTA
+    body="Have a search question you’d like me to write about? Send it over."
+    links={[{ href: '/contact/', label: 'Get in touch' }, { href: '/work/', label: 'See my work' }]}
+  />
+</BaseLayout>
