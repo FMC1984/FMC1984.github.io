@@ -1042,6 +1042,16 @@ h1, h2 { text-wrap: balance; }
 
 .work-pair { display: grid; column-gap: var(--sp-6); }
 .work-pair .work { max-width: none; }
+
+/* Apps list: plain text entries, no cards, so many fit without competing. */
+.apps { margin-top: var(--sp-5); }
+.apps__group { font-size: var(--step-1); margin: 0 0 var(--sp-3); }
+.apps__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--sp-5); grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); }
+.apps__item { border-top: 1px solid var(--c-rule); padding: var(--sp-3) 0 var(--sp-4); }
+.apps__name { font-size: var(--step-0); margin: 0 0 var(--sp-1); }
+.apps__name a { display: inline-flex; align-items: center; min-height: var(--tap); margin: calc((var(--tap) - 1.5em) / -2) 0; }
+.apps__summary { margin: 0 0 var(--sp-2); }
+.apps__meta { margin: 0; font-size: var(--step--1); color: var(--c-muted); }
 @media (min-width: 52rem) { .work-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .cs-section > h2 { border-bottom: 0; padding-bottom: 0; }

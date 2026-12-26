@@ -1,0 +1,21 @@
+---
+import { appGroups } from '../data/apps';
+import { url } from '../lib/paths';
+---
+
+{appGroups.map((group) => (
+  <div class="apps">
+    <h3 class="apps__group">{group.title}</h3>
+    <ul class="apps__list">
+      {group.apps.map((app) => (
+        <li class="apps__item">
+          <h4 class="apps__name">
+            {app.href ? <a href={url(app.href)}>{app.name}</a> : app.name}
+          </h4>
+          <p class="apps__summary">{app.summary}</p>
+          <p class="apps__meta">{app.status}<br />{app.stack}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+))}

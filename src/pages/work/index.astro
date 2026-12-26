@@ -4,6 +4,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Hero from '../../components/Hero.astro';
 import ProjectList from '../../components/ProjectList.astro';
 import CTA from '../../components/CTA.astro';
+import AppList from '../../components/AppList.astro';
 import { site } from '../../data/site';
 import { projects, searchProjects, dataProjects, disciplineLabels } from '../../data/projects';
 import SectionHeading from '../../components/SectionHeading.astro';
@@ -23,8 +24,8 @@ const schemas = [
 ---
 
 <BaseLayout
-  title="Work & Case Studies"
-  description="Case studies in SEO, GEO and AI search strategy: a custom nonprofit website, an AI visibility platform I built, and portfolio-scale multifamily SEO."
+  title="Work, Case Studies & Apps"
+  description="SEO, GEO and AI search case studies, plus the apps and tools I have built: AI visibility, brand graphics, a WordPress plugin and more."
   path={path}
   schemas={schemas}
 >
@@ -38,6 +39,11 @@ const schemas = [
     lead="Four case studies covering the range of what I do: strategy, measurement system design, implementation at scale, and the methodology underneath. Each one explains what I personally owned."
   >
     <Fragment slot="title">Case studies</Fragment>
+    <Fragment slot="actions">
+      <p class="btn-row">
+        <a class="btn btn--ghost" href="#apps">See the apps I’ve built</a>
+      </p>
+    </Fragment>
   </Hero>
 
   <section class="section section--tight section--ruled" aria-labelledby="search-work">
@@ -68,6 +74,17 @@ const schemas = [
       </div>
     </section>
   )}
+
+  <section class="section section--tight section--sand section--ruled" aria-labelledby="apps">
+    <div class="container">
+      <SectionHeading
+        title="Apps and tools I’ve built"
+        intro="I design these and build them with AI coding assistants, mainly Claude Code. Most are personal or early-stage, so each one says where it stands."
+        id="apps"
+      />
+      <AppList />
+    </div>
+  </section>
 
   <CTA
     title="Looking for something specific?"
