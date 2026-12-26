@@ -2,12 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Hero from '../../components/Hero.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectList from '../../components/ProjectList.astro';
 import CTA from '../../components/CTA.astro';
 import { site } from '../../data/site';
 import { projects, searchProjects, dataProjects, disciplineLabels } from '../../data/projects';
 import SectionHeading from '../../components/SectionHeading.astro';
-import WaveArt from '../../components/WaveArt.astro';
 import { absolute } from '../../lib/paths';
 import { breadcrumbSchema, collectionSchema } from '../../lib/schema';
 
@@ -41,18 +40,18 @@ const schemas = [
     <Fragment slot="title">Case studies</Fragment>
   </Hero>
 
-  <section class="section section--tight section--ruled has-art" aria-labelledby="search-work">
-    <WaveArt variant={2} opacity={0.14} />
+  <section class="section section--tight section--ruled" aria-labelledby="search-work">
     <div class="container">
-      <SectionHeading
-        eyebrow="Practice"
-        title={disciplineLabels.search.title}
-        intro={disciplineLabels.search.intro}
-        id="search-work"
-      />
-      {searchProjects.map((project) => (
-        <ProjectCard project={project} level={3} />
-      ))}
+      {dataProjects.length > 0 ? (
+        <SectionHeading
+          title={disciplineLabels.search.title}
+          intro={disciplineLabels.search.intro}
+          id="search-work"
+        />
+      ) : (
+        <h2 class="sr-only" id="search-work">{disciplineLabels.search.title}</h2>
+      )}
+      <ProjectList projects={searchProjects} />
     </div>
   </section>
 
@@ -65,9 +64,7 @@ const schemas = [
           intro={disciplineLabels.data.intro}
           id="data-work"
         />
-        {dataProjects.map((project) => (
-          <ProjectCard project={project} level={3} />
-        ))}
+        <ProjectList projects={dataProjects} />
       </div>
     </section>
   )}

@@ -42,14 +42,11 @@ const schemas = [
     lead="Highlights below. The PDF is the same content in a format you can forward; the case studies go deeper on method than any résumé can."
   >
     <Fragment slot="title">Résumé</Fragment>
-  </Hero>
-
-  <section class="section section--tight section--ruled">
-    <div class="container">
-      <p class="btn-row" style="margin-top:0;">
+    <Fragment slot="actions">
+      <p class="btn-row">
         {hasPdf ? (
           <a class="btn btn--primary" href={url(site.resumePdf)} download>
-            Download PDF résumé
+            Download résumé (PDF, 2 pages)
           </a>
         ) : (
           <span class="todo">[ADD RESUME PDF: public{site.resumePdf}]</span>
@@ -62,11 +59,11 @@ const schemas = [
           appears automatically. See the README under “Adding the résumé PDF”.
         </p>
       )}
-    </div>
-  </section>
+    </Fragment>
+  </Hero>
 
   <!-- Summary ------------------------------------------------------------ -->
-  <section class="section section--tight">
+  <section class="section section--tight section--ruled">
     <div class="container">
       <div class="grid grid--sidebar">
         <div>
@@ -88,8 +85,16 @@ const schemas = [
                     <h3 class="tl__role" style="font-size:var(--step-1);">{role.title}</h3>
                     <p class="tl__org">{role.org}</p>
                     <ul>
-                      {role.selected.map((s) => <li>{s}</li>)}
+                      {role.selected.slice(0, 5).map((x) => <li>{x}</li>)}
                     </ul>
+                    {role.selected.length > 5 && (
+                      <details class="more">
+                        <summary>{role.selected.length - 5} more from this role</summary>
+                        <ul>
+                          {role.selected.slice(5).map((x) => <li>{x}</li>)}
+                        </ul>
+                      </details>
+                    )}
                   </div>
                 </div>
               </li>
@@ -113,7 +118,7 @@ const schemas = [
         </div>
 
         <aside aria-labelledby="skills-heading">
-          <h2 id="skills-heading" style="font-family:var(--f-sans);font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--c-muted);">
+          <h2 id="skills-heading" style="font-size:var(--step-1);">
             Specialties
           </h2>
           <ul style="list-style:none;margin:0;padding:0;font-size:var(--step--1);">
@@ -122,7 +127,7 @@ const schemas = [
             ))}
           </ul>
 
-          <h2 style="font-family:var(--f-sans);font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--c-muted);margin-top:var(--sp-5);">
+          <h2 style="font-size:var(--step-1);margin-top:var(--sp-5);">
             Certifications
           </h2>
           <ul style="list-style:none;margin:0;padding:0;font-size:var(--step--1);">

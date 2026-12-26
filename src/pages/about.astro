@@ -6,7 +6,6 @@ import SectionHeading from '../components/SectionHeading.astro';
 import ExpertiseCard from '../components/ExpertiseCard.astro';
 import AnswerBlock from '../components/AnswerBlock.astro';
 import CTA from '../components/CTA.astro';
-import WaveArt from '../components/WaveArt.astro';
 import { site, toolGroups, education } from '../data/site';
 import { expertise } from '../data/experience';
 import { absolute } from '../lib/paths';
@@ -92,11 +91,7 @@ const schemas = [
         </div>
 
         <div>
-          <AnswerBlock question={answer.q} level={2} boxed={true}>
-            <p>{answer.a}</p>
-          </AnswerBlock>
-
-          <div class="card" style="margin-top:var(--sp-4);">
+          <div class="card">
             <h2 style="font-size:var(--step-1);">In short</h2>
             <dl class="facts">
               <div>
@@ -125,6 +120,11 @@ const schemas = [
               </div>
             </dl>
           </div>
+          <div style="margin-top:var(--sp-5);">
+  <AnswerBlock question={answer.q} level={2}>
+              <p>{answer.a}</p>
+            </AnswerBlock>
+          </div>
         </div>
       </div>
     </div>
@@ -139,7 +139,7 @@ const schemas = [
         id="what-i-work-on"
         intro="These aren't separate services. A typical engagement starts in one and immediately needs two others."
       />
-      <div class="grid grid--2 grid--3">
+      <div class="folds">
         {expertise.map((item) => <ExpertiseCard item={item} />)}
       </div>
     </div>
@@ -171,6 +171,10 @@ const schemas = [
             recommendations stay realistic.
           </p>
         </div>
+      </div>
+      <details class="more">
+        <summary>Three more: AI, evidence and writing</summary>
+        <div class="grid grid--2 grid--3">
         <div class="card--plain">
           <h3 style="font-size:var(--step-1);">Use AI where it's actually better</h3>
           <p class="text-muted" style="font-size:var(--step--1);margin:0;">
@@ -192,13 +196,13 @@ const schemas = [
             stuffing fails both audiences.
           </p>
         </div>
-      </div>
+        </div>
+      </details>
     </div>
   </section>
 
   <!-- Tools -------------------------------------------------------------- -->
-  <section class="section section--sand section--ruled has-art" aria-labelledby="tools">
-    <WaveArt variant={4} opacity={0.14} />
+  <section class="section section--sand section--ruled" aria-labelledby="tools">
     <div class="container">
       <SectionHeading
         eyebrow="Toolset"
@@ -206,14 +210,17 @@ const schemas = [
         id="tools"
         intro="The tools matter less than the questions you bring to them, but these are the ones I'm in regularly."
       />
-      <div class="grid grid--2 grid--3">
+      <div class="folds">
         {toolGroups.map((group) => (
-          <div class="exp-item">
-            <h3>{group.name}</h3>
-            <ul>
+          <details class="fold">
+            <summary>
+              <h3 class="fold__t">{group.name}</h3>
+              <span class="fold__s">{group.tools.slice(0, 3).join(', ')} and {group.tools.length - 3} more</span>
+            </summary>
+            <ul class="fold__list">
               {group.tools.map((t) => <li>{t}</li>)}
             </ul>
-          </div>
+          </details>
         ))}
       </div>
     </div>
@@ -225,6 +232,6 @@ const schemas = [
     primaryHref="/work/"
     primaryLabel="View case studies"
     secondaryHref="/experience/"
-    secondaryLabel="Experience"
+    secondaryLabel="See experience"
   />
 </BaseLayout>

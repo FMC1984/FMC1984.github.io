@@ -13,9 +13,10 @@ interface Props {
 }
 const { question, level = 3, boxed = false, id } = Astro.props;
 const Tag = `h${level}` as 'h2' | 'h3' | 'h4';
+const quiet = boxed ? 'answer answer--boxed' : 'answer answer--quiet';
 ---
 
-<div class={boxed ? 'answer answer--boxed' : 'answer'} id={id}>
+<div class={quiet} id={id}>
   <Tag>{question}</Tag>
   <slot />
 </div>

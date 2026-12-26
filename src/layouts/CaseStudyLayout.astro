@@ -2,10 +2,9 @@
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CaseStudyMeta from '../components/CaseStudyMeta.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectList from '../components/ProjectList.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import CTA from '../components/CTA.astro';
-import WaveArt from '../components/WaveArt.astro';
 import { site } from '../data/site';
 import type { Project } from '../data/projects';
 import { relatedProjects } from '../data/projects';
@@ -68,6 +67,12 @@ const related = relatedProjects(project.slug);
   <div class="container cs-body">
     <div class="cs-body__grid">
       <div class="prose measure-wide">
+        <details class="more toc-small">
+          <summary>On this page</summary>
+          <ul>
+            {sections.map((x) => <li><a href={`#${x.id}`}>{x.label}</a></li>)}
+          </ul>
+        </details>
         <slot />
       </div>
 
@@ -84,18 +89,18 @@ const related = relatedProjects(project.slug);
             <h2 style="margin-top:2rem;">Project links</h2>
             <ul style="list-style:none;margin:0;padding:0;">
               {project.repoUrl && (
-                <li style="border-top:1px solid var(--c-rule);padding:0.5rem 0;">
+                <li style="padding:var(--sp-1) 0;">
                   <a href={project.repoUrl} rel="noopener">Source code</a>
                 </li>
               )}
               {project.demoUrl && (
-                <li style="border-top:1px solid var(--c-rule);padding:0.5rem 0;">
+                <li style="padding:var(--sp-1) 0;">
                   <a href={project.demoUrl} rel="noopener">Live dashboard</a>
                 </li>
               )}
               {project.dataSource && (
-                <li style="border-top:1px solid var(--c-rule);padding:0.5rem 0;color:var(--c-body);">
-                  <span style="display:block;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--c-muted);">Data</span>
+                <li style="padding:var(--sp-1) 0;color:var(--c-body);">
+                  <span style="display:block;font-size:var(--step--1);font-weight:600;color:var(--c-muted);">Data</span>
                   {project.dataSource}
                 </li>
               )}
@@ -106,15 +111,14 @@ const related = relatedProjects(project.slug);
         <h2 style="margin-top:2rem;">Tools</h2>
         <ul style="list-style:none;margin:0;padding:0;">
           {project.tools.map((t) => (
-            <li style="border-top:1px solid var(--c-rule);padding:0.5rem 0;color:var(--c-body);">{t}</li>
+            <li style="padding:var(--sp-1) 0;color:var(--c-body);">{t}</li>
           ))}
         </ul>
       </aside>
     </div>
   </div>
 
-  <section class="section section--sand section--ruled has-art">
-    <WaveArt variant={3} opacity={0.14} />
+  <section class="section section--sand section--ruled">
     <div class="container">
       <SectionHeading
         eyebrow="Related work"
@@ -122,16 +126,14 @@ const related = relatedProjects(project.slug);
         linkHref={url('/work/')}
         linkLabel="All work"
       />
-      {related.map((p) => <ProjectCard project={p} />)}
+      <ProjectList projects={related} />
     </div>
   </section>
 
   <CTA
-    title="More of the work"
-    body="The other case studies go deeper on method and implementation. The experience page covers roles and what I owned in each."
-    primaryHref="/work/"
-    primaryLabel="All case studies"
-    secondaryHref="/experience/"
-    secondaryLabel="Experience"
+    title="Happy to talk specifics."
+    body="If you're hiring for search strategy, GEO/AEO or technical SEO work, I'd rather have a conversation than trade documents."
+    primaryHref="/contact/"
+    primaryLabel="Get in touch"
   />
 </BaseLayout>

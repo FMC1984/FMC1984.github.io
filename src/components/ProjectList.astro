@@ -1,0 +1,19 @@
+---
+import type { Project } from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  projects: Project[];
+  level?: 2 | 3;
+}
+const { projects, level = 3 } = Astro.props;
+const shown = projects.filter((p) => p.cover);
+const rest = projects.filter((p) => !p.cover);
+---
+
+{shown.map((p) => <ProjectCard project={p} level={level} />)}
+{rest.length > 0 && (
+  <div class="work-pair">
+    {rest.map((p) => <ProjectCard project={p} level={level} />)}
+  </div>
+)}

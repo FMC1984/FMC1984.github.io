@@ -60,5 +60,10 @@ const allSchemas = [personSchema(origin), websiteSchema(origin), ...schemas];
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      addEventListener('beforeprint', function () {
+        document.querySelectorAll('details').forEach(function (d) { d.open = true; });
+      });
+    </script>
   </body>
 </html>

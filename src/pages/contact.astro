@@ -45,6 +45,12 @@ const schemas = [
     lead="Email is the most reliable way to reach me. Happy to talk about roles, or about the work itself."
   >
     <Fragment slot="title">Get in touch</Fragment>
+    <Fragment slot="actions">
+      <p class="btn-row">
+        <a class="btn btn--primary" href={`mailto:${site.email}`}>Email me</a>
+        <a class="btn btn--ghost" href={url('/resume/')}>View résumé</a>
+      </p>
+    </Fragment>
   </Hero>
 
   <section class="section section--tight section--ruled">
@@ -71,10 +77,6 @@ const schemas = [
             </div>
           </dl>
 
-          <p class="btn-row">
-            <a class="btn btn--primary" href={`mailto:${site.email}`}>Email me</a>
-            <a class="btn btn--ghost" href={url('/resume/')}>View résumé</a>
-          </p>
         </div>
 
         <div class="card">
@@ -94,11 +96,6 @@ const schemas = [
             Remote, or hybrid around Camarillo. If you're hiring for something adjacent to
             this, it's still worth asking — the case studies cover the range better than a
             list does.
-          </p>
-          <p class="text-muted" style="font-size:var(--step--1);margin-bottom:0;">
-            There's no contact form here on purpose. This is a static site, and a form would
-            mean routing your message through a third-party service — a direct email is
-            simpler and more private.
           </p>
         </div>
       </div>

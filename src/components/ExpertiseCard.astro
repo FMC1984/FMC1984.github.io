@@ -9,10 +9,12 @@ const { item, level = 3 } = Astro.props;
 const Tag = `h${level}` as 'h3' | 'h4';
 ---
 
-<div class="exp-item">
-  <Tag>{item.title}</Tag>
-  <p>{item.blurb}</p>
-  <ul>
+<details class="fold">
+  <summary>
+    <Tag class="fold__t">{item.title}</Tag>
+    <span class="fold__s">{item.blurb}</span>
+  </summary>
+  <ul class="fold__list">
     {item.items.map((i) => <li>{i}</li>)}
   </ul>
-</div>
+</details>

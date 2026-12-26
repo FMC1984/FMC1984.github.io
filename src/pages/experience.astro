@@ -4,10 +4,9 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import CTA from '../components/CTA.astro';
-import WaveArt from '../components/WaveArt.astro';
 import { education, specialties } from '../data/site';
 import { roles, earlierRoles } from '../data/experience';
-import { url, absolute } from '../lib/paths';
+import { absolute } from '../lib/paths';
 import { breadcrumbSchema } from '../lib/schema';
 
 const path = '/experience/';
@@ -55,15 +54,24 @@ const schemas = [
                 </p>
                 <p>{role.context}</p>
 
-                <p class="tl__sub">Areas of ownership</p>
-                <ul>
-                  {role.ownership.map((o) => <li>{o}</li>)}
-                </ul>
-
                 <p class="tl__sub">Selected work</p>
                 <ul>
-                  {role.selected.map((s) => <li>{s}</li>)}
+                  {role.selected.slice(0, 4).map((x) => <li>{x}</li>)}
                 </ul>
+                {role.selected.length > 4 && (
+                  <details class="more">
+                    <summary>{role.selected.length - 4} more from this role</summary>
+                    <ul>
+                      {role.selected.slice(4).map((x) => <li>{x}</li>)}
+                    </ul>
+                  </details>
+                )}
+                <details class="more">
+                  <summary>Areas of ownership ({role.ownership.length})</summary>
+                  <ul>
+                    {role.ownership.map((o) => <li>{o}</li>)}
+                  </ul>
+                </details>
               </div>
             </div>
           </li>
@@ -93,8 +101,7 @@ const schemas = [
   </section>
 
   <!-- Education ---------------------------------------------------------- -->
-  <section class="section section--sand section--ruled has-art" aria-labelledby="education">
-    <WaveArt variant={4} opacity={0.14} />
+  <section class="section section--sand section--ruled" aria-labelledby="education">
     <div class="container">
       <SectionHeading
         eyebrow="Education"
@@ -122,7 +129,7 @@ const schemas = [
             </div>
           </dl>
         </div>
-        <div class="card">
+        <div>
           <h3 style="font-size:var(--step-1);">Why it's relevant</h3>
           <p style="margin-bottom:0.75rem;">
             The analytics side of search work has outgrown platform reporting. Being able to work with
@@ -139,20 +146,19 @@ const schemas = [
   </section>
 
   <!-- Specialties -------------------------------------------------------- -->
-  <section class="section section--ruled has-art" aria-labelledby="specialties">
-    <WaveArt variant={5} opacity={0.14} flip={true} />
+  <section class="section section--tight section--ruled" aria-labelledby="specialties">
     <div class="container">
       <SectionHeading
         eyebrow="Specialties"
         title="Skills and focus areas"
         id="specialties"
       />
-      <ul class="tags" style="max-width:52rem;">
-        {specialties.map((s) => <li>{s}</li>)}
-      </ul>
-      <p style="margin-top:var(--sp-4);">
-        <a class="link-more" href={url('/resume/')}>View résumé highlights</a>
-      </p>
+      <details class="more">
+        <summary>{specialties.length} areas, from {specialties[0]} to {specialties[specialties.length - 1]}</summary>
+        <ul class="cols">
+          {specialties.map((x) => <li>{x}</li>)}
+        </ul>
+      </details>
     </div>
   </section>
 
@@ -160,8 +166,8 @@ const schemas = [
     title="The full résumé is one page away."
     body="Résumé highlights and a downloadable PDF, or go straight to the case studies for method and implementation detail."
     primaryHref="/resume/"
-    primaryLabel="Résumé"
+    primaryLabel="View résumé"
     secondaryHref="/work/"
-    secondaryLabel="Case studies"
+    secondaryLabel="See case studies"
   />
 </BaseLayout>

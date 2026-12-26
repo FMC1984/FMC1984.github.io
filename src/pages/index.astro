@@ -2,8 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectList from '../components/ProjectList.astro';
 import AnswerBlock from '../components/AnswerBlock.astro';
+import ExpertiseCard from '../components/ExpertiseCard.astro';
 import CTA from '../components/CTA.astro';
 import { education } from '../data/site';
 import { featuredProjects } from '../data/projects';
@@ -76,7 +77,7 @@ const featured = [...featuredProjects].sort((a, b) => Number(!!b.cover) - Number
   <section class="section" aria-labelledby="selected-work">
     <div class="container">
       <SectionHeading title="Selected work" id="selected-work" linkHref={url('/work/')} linkLabel="All work" />
-      {featured.map((project) => <ProjectCard project={project} />)}
+      <ProjectList projects={featured} />
     </div>
   </section>
 
@@ -96,11 +97,9 @@ const featured = [...featuredProjects].sort((a, b) => Number(!!b.cover) - Number
   <section class="section" aria-labelledby="expertise">
     <div class="container">
       <SectionHeading title="What the work involves" id="expertise" />
-      <dl class="rows">
-        {expertise.map((item) => (
-          <div><dt>{item.title}</dt><dd>{item.blurb} <span class="text-muted">{item.items.join(', ')}.</span></dd></div>
-        ))}
-      </dl>
+      <div class="folds">
+        {expertise.map((item) => <ExpertiseCard item={item} />)}
+      </div>
     </div>
   </section>
 
